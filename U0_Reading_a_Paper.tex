@@ -1,0 +1,570 @@
+% Unit U0. Compile from science-english/ with:  xelatex U0_Reading_a_Paper.tex  (twice)
+\documentclass[11pt,a4paper]{article}
+\usepackage{common/lod}
+\hypersetup{pdftitle={The Language of Discovery - Unit U0},pdfauthor={}}
+\newcommand{\muas}{\,\mupmu\mathrm{as}}
+
+\begin{document}
+
+\unittitle[Introduction]{U0}{How to Read a Physics Paper}{怎样读一篇物理论文}{自编，参考 Keshav (2007)、Sollaci \& Pereira (2004)、EHT Collaboration (2019) \quad 难度 ★ \quad 物理考点：万有引力、量纲分析、光学分辨率}
+
+\sub{本单元目标}
+\begin{itemize}
+  \item \textbf{语言}：能用英文流利读出公式、希腊字母、数字和单位，能听写口述的公式。
+  \item \textbf{词汇}：掌握约 50 个描述论文结构、数据和论证的词条。
+  \item \textbf{数理}：用量级估算核对一篇真实论文摘要中的数字，推导黑洞阴影的大小。
+  \item \textbf{学术能力}：认识论文的 IMRaD 结构和摘要的四个语步，学会三遍阅读法，区分观测与推断。
+\end{itemize}
+
+\sub{学习安排（共约 3 小时 40 分钟，其中课内 2 小时）}
+\begin{center}
+\small
+\begin{tabular}{p{1.2cm}p{5.8cm}p{1.4cm}p{6.3cm}}
+\toprule
+\headrow 阶段 & 内容 & 时间 & 要求 \\
+\midrule
+课前 & Main Text 通读，Vocabulary 预习 & 40 min & 带着 Reading Check 的问题读，遇到公式先读出声 \\
+\midrule
+\multirow{5}{*}{课内} & Warm-up 与预习检查 & 10 min & 口头讨论 \\
+ & 精读难点段落（¶3、¶5、¶10），Reading Check & 25 min & 说清论证结构，不逐句翻译 \\
+ & Language Focus & 10 min & 希腊字母、运算符号、数字和单位的读法 \\
+ & Work It Out & 60 min & 听写公式，拆解并核对一篇真实摘要 \\
+ & Output A：口头讲解 & 15 min & 2 分钟英文讲解一个公式 \\
+\midrule
+课后 & Competition Corner，Output B，词汇复习 & 约 1 h & 书面完成 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+本单元没有 Code Lab。Language Focus 的两张读法表是全书的工具，以后遇到不会读的符号可以随时回来查。
+
+\module{Warm-up}{热身}{课内 · 10 min}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Say it.} Read these aloud in English: $E=mc^2$, \ $F=-kx$, \ $\lambda=h/p$. Which word did you use for the line in $h/p$?
+  \item \textbf{An orange on the Moon.} In 2019 a team of astronomers published an image of a ring around a black hole. The ring is $42$ micro-arcseconds across, where 1 arcsecond is $1/3600$ of a degree. How large would an object on the Moon, $3.84\times10^{5}\unit{km}$ away, have to be to look this size from the Earth?
+  \item \textbf{Inside a paper.} List the sections you would expect to find in a research paper, in order. Which would you read first if you had only five minutes?
+\end{enumerate}
+
+\clearpage
+\maintextlayout
+\setcounter{lodpara}{0}
+
+\module{Main Text}{正文}{课前 · 40 min}
+
+{\centering\sffamily\Large\bfseries\color{lodnavy} How to Read a Physics Paper\par}
+\vspace{6pt}
+
+\begin{abstractbox}
+\small\textbf{Abstract.} Research papers are the main way in which physicists report and check one another's work, but they are written for experts and can be hard to read at first. This article describes the usual structure of a paper, explains how equations and numbers are presented in English, and outlines a method of reading in three passes. We argue that a physicist reads a paper actively: by reading equations aloud, by checking dimensions and orders of magnitude, and by separating what was observed from what was inferred.
+\end{abstractbox}
+
+\artsec{1\quad Introduction}
+
+\pn On 6 March 1665 the Royal Society of London published the first \gl{issue}{（期刊的）一期}issue of \textit{Philosophical Transactions}, edited by its \gl{secretary}{秘书}secretary, Henry Oldenburg. Before then, scientists had shared results mainly through letters and books. The journal turned private letters into public records that anyone could read, \gl{criticise}{批评、评论}criticise and \gl{build on}{以……为基础}build on. More than three and a half centuries later, the research paper remains the basic unit of science. A result that has not been published, and therefore cannot be checked, \gl{hardly}{几乎不}hardly counts as a result at all.
+
+\pn A paper is not a textbook chapter. A textbook explains; a paper reports and argues. It is written by experts for experts, and it assumes that the reader already knows the background. Steps that took the authors weeks may be \gl{compress}{压缩}compressed into a single line beginning ``It is \gl{straightforward}{简单直接的}straightforward to show that''. For this reason, even professional physicists find papers \gl{hard going}{费劲的、难读的}hard going, and many spend hundreds of hours a year reading them. Reading papers is a skill, and like any skill it can be learned.
+
+\artsec{2\quad The anatomy of a paper}
+
+\pn Most experimental papers follow a pattern known as IMRaD: Introduction, Methods, Results and Discussion. The introduction explains why the question matters and what is already known; the methods section describes what was done; the results section reports what was found; and the discussion interprets the findings and \gl{admit}{承认}admits their limitations. The overall shape is often compared to an \gl{hourglass}{沙漏}hourglass (Fig.~\ref{fig:anatomy}a): the paper begins broadly, narrows to a specific question and method, and widens again as it considers what the results mean. This pattern is younger than it looks. A survey of four leading medical journals found that it became the \gl{majority}{多数的}majority format only in the 1970s. Theoretical papers in physics are freer. They may replace ``Methods'' with ``Model'' or ``Formalism'', and move long derivations into \gl{appendix}{附录（复数 appendices）}appendices.
+
+\pn Before all these sections comes the abstract, a summary of 100 to 250 words. Many more people read the abstract than the paper, so authors work hard on it. A good abstract usually makes four \gl{move}{语步，篇章中完成一种功能的单位}moves: it gives the background, states the aim or method, reports the main result, often with a number, and indicates the implication. Learning to identify these moves is the fastest way to decide whether a paper is worth reading in full.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\begin{tikzpicture}[font=\footnotesize,y=0.62cm]
+  \fill[lodnavy!12] (-0.6,6.4) rectangle (0.6,7.0);
+  \node at (0,6.7) {Abstract};
+  \fill[lodnavy!30] (-1.6,6.1) -- (1.6,6.1) -- (0.72,4.4) -- (-0.72,4.4) -- cycle;
+  \node at (0,5.5) {Introduction};
+  \fill[lodnavy!45] (-0.72,4.3) rectangle (0.72,3.0);
+  \node[white] at (0,3.65) {Methods};
+  \fill[lodnavy!60] (-0.72,2.9) rectangle (0.72,1.6);
+  \node[white] at (0,2.25) {Results};
+  \fill[lodnavy!30] (-0.72,1.5) -- (0.72,1.5) -- (1.6,-0.2) -- (-1.6,-0.2) -- cycle;
+  \node at (0,0.3) {Discussion};
+  \draw[lodrust,-{Stealth}] (1.8,6.0) -- node[right,align=left]{general\\ to specific} (1.8,4.5);
+  \draw[lodrust,-{Stealth}] (1.8,1.4) -- node[right,align=left]{specific\\ to general} (1.8,-0.1);
+\end{tikzpicture}\\[2pt]
+{\footnotesize (a)}
+\end{minipage}%
+\begin{minipage}[c]{0.60\linewidth}
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  \node[font=\Large] (rs) at (0,0) {$r_{\mathrm s}$};
+  \node[font=\Large] (eq) at (0.85,0) {$=$};
+  \node[font=\Large] (num) at (2.0,0.36) {$2GM$};
+  \draw[thick] (1.45,0.02) -- (2.55,0.02);
+  \node[font=\Large] (den) at (2.0,-0.36) {$c^2$};
+  \draw[lodrust,-{Stealth}] (0,-1.15) node[below,text=black]{``r sub s''} -- (rs.south);
+  \draw[lodrust,-{Stealth}] (0.85,1.15) node[above,text=black]{``equals''} -- (eq.north);
+  \draw[lodrust,-{Stealth}] (3.4,0.95) node[right,text=black]{``two G M''} -- (num.east);
+  \draw[lodrust,-{Stealth}] (3.4,0.02) node[right,text=black]{``over''} -- (2.62,0.02);
+  \draw[lodrust,-{Stealth}] (3.4,-0.9) node[right,text=black]{``c squared''} -- (den.east);
+  \node[anchor=north west,align=left,text width=5.6cm] at (-0.4,-1.75)
+    {\textit{where $G$ is the gravitational constant, $M$ is the mass of the body and $c$ is the speed of light.}};
+\end{tikzpicture}\\[2pt]
+{\footnotesize (b)}
+\end{minipage}
+\caption{(a) The hourglass shape of an IMRaD paper. (b) Reading Eq.~\eqref{eq:rs} aloud. The ``where'' clause defines each new symbol.}
+\label{fig:anatomy}
+\end{figure}
+
+\artsec{3\quad Equations are sentences}
+
+\pn In a well-written paper, an equation is part of a sentence. It has a subject, a verb (usually ``equals'') and an object, and it is followed by a comma or a full stop. New symbols are defined immediately afterwards, often in a \gl{clause}{从句}clause beginning with ``where'':
+\begin{equation}
+  r_{\mathrm s} = \frac{2GM}{c^2},
+  \label{eq:rs}
+\end{equation}
+where $G$ is the gravitational constant, $M$ is the mass of the body and $c$ is the speed of light. Read aloud, Eq.~\eqref{eq:rs} becomes ``r sub s equals two G M over c squared'', where ``sub'' stands for the \gl{subscript}{下标}subscript s (Fig.~\ref{fig:anatomy}b). If you cannot read an equation aloud, you have probably not read it at all; your eyes have only passed over it.
+
+\pn Reading an equation also means testing it. Check its dimensions: does $2GM/c^2$ really have the dimensions of length? Check its limits: what happens as $M$ \gl{approach}{趋近}approaches zero? Put in numbers: for the Sun, $r_{\mathrm s}$ is about $3\unit{km}$, far smaller than its radius of $700\,000\unit{km}$. Experienced readers \gl{carry out}{进行、执行}carry out such checks almost automatically, and they often discover \gl{misprint}{印刷错误}misprints in this way.
+
+\artsec{4\quad Numbers that carry information}
+
+\pn A number in a paper rarely stands alone. A mass reported as $(6.5\pm0.7)\times10^{9}$ solar masses tells you both the best estimate and its uncertainty, and authors often distinguish the statistical error from the \gl{systematic error}{系统误差}systematic error. The number of \gl{significant figures}{有效数字}significant figures is itself a claim: writing 6.512 instead of 6.5 implies a precision that the data may not support. Units also deserve attention, since astronomers measure angles in \gl{micro-arcsecond}{微角秒}micro-arcseconds and particle physicists measure masses in \gl{electronvolt}{电子伏特}electronvolts. When an exact value is unnecessary, physicists speak of orders of magnitude: a quantity of order $10^{9}$ is correct to within a factor of a few.
+
+\artsec{5\quad Reading in three passes}
+
+\pn How, then, should you read a paper? The computer scientist Srinivasan Keshav recommends three passes. The first, lasting five to ten minutes, gives a \gl{bird's-eye view}{鸟瞰、概览}bird's-eye view: read the title, abstract and introduction, \gl{glance at}{浏览、瞥一眼}glance at the headings and figures, and read the conclusions. You should then be able to say what kind of paper it is and what it claims. The second pass, of up to an hour, follows the argument and studies the figures but skips the proofs. The third pass aims at complete understanding and may take a beginner four or five hours.
+
+\pn In the third pass, Keshav says, the reader should \gl{virtually}{在头脑中（模拟地）；也作“几乎”}virtually re-implement the paper, recreating the work as if doing it for the first time. For a physicist, this means repeating the derivation with a pencil and putting in the numbers. It is in this pass that hidden assumptions appear: an approximation that was never stated, a step that works only for small angles, a constant that changes by a factor of two between equations. This book asks you to carry out a version of the third pass in every unit.
+
+\artsec{6\quad Reading critically}
+
+\pn Finally, a good reader distinguishes what the authors observed from what they inferred. A radio telescope records radio waves; the claim that they come from the edge of a black hole is an \gl{inference}{推断}inference that depends on a model. Authors signal the strength of their claims through their choice of words. ``We measure'' and ``we observe'' report data. ``The results are consistent with'' means only that the data do not contradict a model, while ``this suggests'' marks a \gl{tentative}{尝试性的、暂定的}tentative conclusion. Such cautious language, known as \gl{hedging}{审慎措辞}hedging, is not weakness but honesty.
+
+\artsec{7\quad Conclusion}
+
+\pn Reading a paper is not a passive activity. Read the abstract for its moves, read every equation aloud and test it, ask what each number and its uncertainty mean, and keep asking which statements \gl{rest on}{基于、依赖}rest on data and which on argument. These habits take time to form, but they are the habits that make a physicist.
+
+\artsec{References}
+{\footnotesize\raggedright
+Keshav, S. (2007). How to read a paper. \textit{ACM SIGCOMM Computer Communication Review} 37(3), 83--84.\par
+Sollaci, L. B., \& Pereira, M. G. (2004). The introduction, methods, results, and discussion (IMRAD) structure: a fifty-year survey. \textit{Journal of the Medical Library Association} 92(3), 364--371.\par}
+
+\clearpage
+\normallayout
+
+\module{Vocabulary}{词汇}{课前预习 · 课后复习}
+
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.8cm}}
+\toprule
+\headrow Word & 释义 & Collocation / example \\
+\midrule
+\endfirsthead
+\toprule
+\headrow Word & 释义 & Collocation / example \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{l}{\sffamily\bfseries\color{lodnavy}A. General academic words 通用学术词} \\[2pt]
+publish \ipa{ˈpʌblɪʃ} & v. 发表 & publish a paper in a journal \\
+criticise \ipa{ˈkrɪtɪsaɪz} & v. 批评、评论（美式 criticize） & criticise a method \\
+assume \ipa{əˈsjuːm} & v. 假定；预设 & The paper assumes that the reader \dots \\
+compress \ipa{kəmˈpres} & v. 压缩 & compressed into a single line \\
+interpret \ipa{ɪnˈtɜːprɪt} & v. 解释、诠释 & interpret the findings \\
+limitation \ipa{ˌlɪmɪˈteɪʃn} & n. 局限 & admit the limitations of a study \\
+format \ipa{ˈfɔːmæt} & n. 格式 & the standard format of a paper \\
+summary \ipa{ˈsʌməri} & n. 摘要、概要 & a summary of 200 words \\
+indicate \ipa{ˈɪndɪkeɪt} & v. 指出、表明 & indicate the implications \\
+identify \ipa{aɪˈdentɪfaɪ} & v. 识别、辨认 & identify the moves of an abstract \\
+define \ipa{dɪˈfaɪn} & v. 定义 & Each symbol is defined after the equation. \\
+approach \ipa{əˈprəʊtʃ} & v. 趋近 & as $M$ approaches zero \\
+automatically \ipa{ˌɔːtəˈmætɪkli} & adv. 自动地 & check the units almost automatically \\
+precision \ipa{prɪˈsɪʒn} & n. 精度 & imply a precision that the data do not support \\
+distinguish \ipa{dɪˈstɪŋɡwɪʃ} & v. 区分 & distinguish A from B \\
+contradict \ipa{ˌkɒntrəˈdɪkt} & v. 与……矛盾 & The data contradict the model. \\
+consistent with \ipa{kənˈsɪstənt wɪð} & adj. 与……一致 & consistent with general relativity \\
+signal \ipa{ˈsɪɡnəl} & v. 表明、示意 & signal the strength of a claim \\
+inference \ipa{ˈɪnfərəns} & n. 推断（v. infer） & an inference that depends on a model \\
+conclusion \ipa{kənˈkluːʒn} & n. 结论 & a tentative conclusion \\[4pt]
+\multicolumn{3}{l}{\sffamily\bfseries\color{lodnavy}B. Technical terms 专业术语} \\[2pt]
+abstract \ipa{ˈæbstrækt} & n. 摘要 & read the abstract first \\
+appendix \ipa{əˈpendɪks}, pl. appendices \ipa{əˈpendɪsiːz} & n. 附录 & move a derivation into an appendix \\
+derivation \ipa{ˌderɪˈveɪʃn} & n. 推导（v. derive） & repeat the derivation \\
+equation \ipa{ɪˈkweɪʒn} & n. 方程、等式 & Eq.~(1) 读作 equation one \\
+formalism \ipa{ˈfɔːməlɪzəm} & n. 形式体系 & the Hamiltonian formalism \\
+proof \ipa{pruːf} & n. 证明（v. prove） & skip the proofs on a first reading \\
+dimensions \ipa{daɪˈmenʃənz} & n. 量纲 & have the dimensions of length \\
+limit \ipa{ˈlɪmɪt} & n. 极限（情形） & in the limit of small angles \\
+gravitational constant \ipa{ˌɡrævɪˈteɪʃənl ˈkɒnstənt} & n. 引力常量 & $G$ is the gravitational constant. \\
+solar mass \ipa{ˈsəʊlə mæs} & n. 太阳质量（符号 $M_\odot$） & $6.5\times10^{9}$ solar masses \\
+significant figures \ipa{sɪɡˈnɪfɪkənt ˈfɪɡəz} & n. 有效数字 & to three significant figures \\
+uncertainty \ipa{ʌnˈsɜːtnti} & n. 不确定度 & a value and its uncertainty \\
+statistical error \ipa{stəˈtɪstɪkl ˈerə} & n. 统计误差 & reduce the statistical error \\
+systematic error \ipa{ˌsɪstəˈmætɪk ˈerə} & n. 系统误差 & a systematic error in calibration \\
+order of magnitude \ipa{ˈɔːdər əv ˈmæɡnɪtjuːd} & n. 数量级 & two orders of magnitude larger \\
+micro-arcsecond \ipa{ˌmaɪkrəʊ ˈɑːkˌsekənd} & n. 微角秒（符号 $\mupmu$as） & a ring 42 micro-arcseconds across \\
+electronvolt \ipa{ɪˈlektrɒnvəʊlt} & n. 电子伏特（eV） & a mass of 125 GeV \\
+misprint \ipa{ˈmɪsprɪnt} & n. 印刷错误 & discover a misprint in Eq.~(3) \\
+subscript \ipa{ˈsʌbskrɪpt} & n. 下标（上标 superscript） & the subscript s in $r_{\mathrm s}$ \\
+hedging \ipa{ˈhedʒɪŋ} & n. 审慎措辞 & the careful hedging of an abstract \\[4pt]
+\multicolumn{3}{l}{\sffamily\bfseries\color{lodnavy}C. Advanced words 进阶词} \\[2pt]
+build on \ipa{bɪld ɒn} & phr. 以……为基础 & build on earlier work \\
+hardly \ipa{ˈhɑːdli} & adv. 几乎不 & It hardly counts as a result. \\
+hard going \ipa{ˌhɑːd ˈɡəʊɪŋ} & adj. 费劲的、难读的 & find a paper hard going \\
+glance at \ipa{ɡlɑːns æt} & phr. 浏览、瞥一眼 & glance at the figures \\
+bird's-eye view \ipa{ˌbɜːdz aɪ ˈvjuː} & n. 鸟瞰、概览 & get a bird's-eye view of a paper \\
+tentative \ipa{ˈtentətɪv} & adj. 尝试性的、暂定的 & a tentative conclusion \\
+carry out \ipa{ˌkæri ˈaʊt} & phr. 进行、执行 & carry out a check \\
+rest on \ipa{ˈrest ɒn} & phr. 基于、依赖 & The claim rests on a single observation. \\
+admit \ipa{ədˈmɪt} & v. 承认 & admit the limitations of a method \\
+virtually \ipa{ˈvɜːtʃuəli} & adv. 几乎；虚拟地 & virtually impossible; virtually re-implement \\
+\end{longtable}
+\normalsize
+
+\sub{Word Work}
+Complete each sentence with one word or phrase from the list, changing its form where necessary.
+
+{\small\textit{compress \quad interpret \quad contradict \quad consistent with \quad hardly \quad rest on \quad distinguish \quad carry out}}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item The data do not \underline{\hspace{2cm}} the model, but they do not prove it either.
+  \item Twenty pages of algebra were \underline{\hspace{2cm}} into a single appendix.
+  \item Our measurement is \underline{\hspace{2cm}} the predicted value to within 3\%.
+  \item It is important to \underline{\hspace{2cm}} between statistical and systematic errors.
+  \item The conclusion \underline{\hspace{2cm}} a single observation, so it should be treated with caution.
+  \item The signal was so weak that it could \underline{\hspace{2cm}} be seen above the noise.
+  \item We \underline{\hspace{2cm}} a series of numerical checks before publishing the result.
+  \item The same data can be \underline{\hspace{2cm}} in more than one way.
+\end{enumerate}
+
+\module{Reading Check}{阅读理解}{课内 · 与精读合计 25 min}
+
+\sub{A. True or false? Give the paragraph that supports your answer.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Before 1665, scientists had no way of sharing their results.
+  \item The IMRaD structure has been the standard format of research papers since the seventeenth century.
+  \item Theoretical physics papers always follow the IMRaD pattern strictly.
+  \item In Keshav's first pass, you should follow every derivation in detail.
+\end{enumerate}
+
+\sub{B. Answer in one or two sentences of English.}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Why should a reader be careful when a paper says ``It is straightforward to show that'' (¶2)?
+  \item What three checks does ¶6 recommend for an equation?
+  \item Why does ¶7 call the number of significant figures ``itself a claim''?
+  \item Explain the difference between ``we observe'', ``the results are consistent with'' and ``this suggests'' (¶10).
+\end{enumerate}
+
+\sub{C. Thinking like a referee.}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item The Main Text has its own abstract. Which of the four moves in ¶4 does it make? Which move is missing, and why might that be acceptable for this kind of article?
+  \item Find a sentence in ¶5 that expresses the author's opinion rather than a fact. How might a referee ask the author to support it or to soften it?
+\end{enumerate}
+
+\module{Language Focus}{语言聚焦：公式的读法}{课内 · 10 min}
+
+读公式没有唯一标准，但物理学界有通行的习惯。下面两张表列出最常用的读法，英美差异用斜线分开，英式在前。
+
+\sub{The Greek alphabet}
+{\small
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{p{1.3cm}p{1.6cm}>{\raggedright\arraybackslash\leavevmode}p{4.3cm}>{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+\headrow Letter & Name & Pronunciation & Common uses in physics \\
+\midrule
+\endfirsthead
+\toprule
+\headrow Letter & Name & Pronunciation & Common uses in physics \\
+\midrule
+\endhead
+$\mathrm{A}\ \alpha$ & alpha & \ipa{ˈælfə} & angular acceleration; fine-structure constant; alpha particle \\
+$\mathrm{B}\ \beta$ & beta & \ipa{ˈbiːtə} / \ipa{ˈbeɪtə} & $v/c$ in relativity; beta decay \\
+$\Gamma\ \gamma$ & gamma & \ipa{ˈɡæmə} & Lorentz factor; ratio of specific heats; gamma ray \\
+$\Delta\ \delta$ & delta & \ipa{ˈdeltə} & change ($\Delta x$); small quantity ($\delta x$); Dirac delta \\
+$\mathrm{E}\ \varepsilon$ & epsilon & \ipa{ˈepsɪlɒn} / \ipa{ˈepsɪlɑːn} & permittivity ($\varepsilon_0$); a small quantity \\
+$\mathrm{Z}\ \zeta$ & zeta & \ipa{ˈziːtə} / \ipa{ˈzeɪtə} & damping ratio; Riemann zeta function \\
+$\mathrm{H}\ \eta$ & eta & \ipa{ˈiːtə} / \ipa{ˈeɪtə} & viscosity; efficiency \\
+$\Theta\ \theta$ & theta & \ipa{ˈθiːtə} / \ipa{ˈθeɪtə} & angle \\
+$\mathrm{I}\ \iota$ & iota & \ipa{aɪˈəʊtə} & rarely used \\
+$\mathrm{K}\ \kappa$ & kappa & \ipa{ˈkæpə} & curvature; thermal diffusivity \\
+$\Lambda\ \lambda$ & lambda & \ipa{ˈlæmdə} & wavelength; decay constant; cosmological constant ($\Lambda$) \\
+$\mathrm{M}\ \mu$ & mu & \ipa{mjuː} & coefficient of friction; permeability ($\mu_0$); prefix micro- \\
+$\mathrm{N}\ \nu$ & nu & \ipa{njuː} / \ipa{nuː} & frequency; neutrino \\
+$\Xi\ \xi$ & xi & \ipa{ksaɪ} / \ipa{zaɪ} & a dimensionless variable; displacement \\
+$\mathrm{O}\ o$ & omicron & \ipa{əʊˈmaɪkrɒn} & not used (looks like o) \\
+$\Pi\ \pi$ & pi & \ipa{paɪ} & $3.14159\dots$; product ($\Pi$); pion \\
+$\mathrm{P}\ \rho$ & rho & \ipa{rəʊ} & density; resistivity \\
+$\Sigma\ \sigma$ & sigma & \ipa{ˈsɪɡmə} & sum ($\Sigma$); Stefan--Boltzmann constant; cross-section; standard deviation \\
+$\mathrm{T}\ \tau$ & tau & \ipa{taʊ} / \ipa{tɔː} & torque; time constant; lifetime \\
+$\Upsilon\ \upsilon$ & upsilon & \ipa{ʌpˈsaɪlən} / \ipa{ˈʊpsɪlɒn} & rarely used (looks like $v$) \\
+$\Phi\ \phi$ & phi & \ipa{faɪ} & angle; potential; magnetic flux ($\Phi$) \\
+$\mathrm{X}\ \chi$ & chi & \ipa{kaɪ} & magnetic susceptibility; the $\chi^2$ statistic \\
+$\Psi\ \psi$ & psi & \ipa{saɪ} / \ipa{psaɪ} & wave function \\
+$\Omega\ \omega$ & omega & \ipa{ˈəʊmɪɡə} / \ipa{oʊˈmeɪɡə} & angular frequency; ohm and solid angle ($\Omega$) \\
+\bottomrule
+\end{longtable}}
+\note{常见错误：$\mu$ 和 $\nu$ 不读 “miu”“niu”，而是 \ipa{mjuː} 和 \ipa{njuː}；$\chi$ 读 \ipa{kaɪ}，不读 “chi”；$\phi$ 在美国也常读 \ipa{fiː}。}
+
+\sub{Symbols and expressions}
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+\headrow Expression & Read as & Note \\
+\midrule
+\endfirsthead
+\toprule
+\headrow Expression & Read as & Note \\
+\midrule
+\endhead
+$x^2$, \ $x^3$, \ $x^n$ & x squared, x cubed, x to the n (x to the power n) & $x^{-1}$: x to the minus one \\
+$\sqrt{x}$, \ $\sqrt[3]{x}$ & the square root of x, the cube root of x & 口语也说 root x \\
+$a/b$, \ $\frac{a}{b}$ & a over b; a divided by b & $\tfrac12$: one half \\
+$(a+b)^2$ & a plus b, all squared & 说 all 以免与 $a+b^2$ 混淆 \\
+$x_0$, \ $x_i$ & x nought / x naught (x zero), x sub i & \\
+$x'$, \ $\dot x$, \ $\bar x$, \ $\hat x$ & x prime, x dot, x bar, x hat & $\ddot x$: x double dot \\
+$\hbar$ & h bar & \\
+$\vec a\cdot\vec b$, \ $\vec a\times\vec b$ & a dot b, a cross b & \\
+$|x|$ & the modulus of x; the absolute value of x & \\
+$f(x)$ & f of x & \\
+$n!$ & n factorial & \\
+$e^{x}$, \ $\ln x$ & e to the x, natural log of x & $\exp(x)$: exp x \\
+$dy/dx$ & d y by d x; d y d x & \\
+$\partial f/\partial x$ & partial f by partial x; del f by del x & \\
+$\int_a^b f(x)\,dx$ & the integral from a to b of f of x d x & \\
+$\sum_{i=1}^{n} x_i$ & the sum from i equals one to n of x sub i & \\
+$\nabla$, \ $\nabla\cdot\vec E$, \ $\nabla\times\vec B$ & del (nabla), div E (del dot E), curl B (del cross B) & $\nabla^2$: del squared, the Laplacian \\
+$\approx$, \ $\sim$, \ $\propto$ & is approximately equal to, is of the order of, is proportional to & $\sim$ 也读 scales as \\
+$\equiv$, \ $\neq$ & is defined as (is identically equal to), is not equal to & \\
+$\leq$, \ $\ll$, \ $\gtrsim$ & is less than or equal to, is much less than, is greater than or of the order of & \\
+$x\to0$, \ $\infty$ & as x tends to zero, infinity & \\
+$\pm$ & plus or minus & \\
+$6.02\times10^{23}$ & six point nought two times ten to the twenty-three & 小数点读 point \\
+$3.0\unit{m\,s^{-1}}$ & three point nought metres per second & $\mathrm{s^{-1}}$ 读 per second \\
+\bottomrule
+\end{longtable}}
+
+\sub{A. Read aloud.}
+(1) $\vec F=-\nabla U$ \qquad (2) $\dot x=v_0\cos\theta$ \qquad (3) $\Delta E\,\Delta t\gtrsim\hbar$ \qquad (4) $\displaystyle\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}{2}$ \qquad (5) $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$
+
+\sub{B. Say these values with their units.}
+(1) $1.38\times10^{-23}\unit{J\,K^{-1}}$ \qquad (2) $-273.15\,{}^\circ\mathrm{C}$ \qquad (3) $9.8\unit{m\,s^{-2}}$ \qquad (4) $(42\pm3)\muas$ \qquad (5) $10^{-6}$
+
+\sub{C. Each reading below is wrong or unclear. Correct it.}
+\textbf{1.} $x^2$: ``x two'' \qquad
+\textbf{2.} $10^{-6}$: ``ten minus six'' \qquad
+\textbf{3.} $dy/dx$: ``d y divide d x''\\[3pt]
+\textbf{4.} $(a+b)^2$: ``a plus b squared'' \qquad
+\textbf{5.} $\mu_0$: ``miu zero'' \qquad
+\textbf{6.} $\sqrt{L/g}$: ``root L over g''（为什么有歧义？）
+
+\module{Work It Out}{动手推演}{课内 · 60 min}
+
+Work on paper and write the key steps in English. Use $G=6.67\times10^{-11}\unit{N\,m^2\,kg^{-2}}$, $c=3.00\times10^{8}\unit{m\,s^{-1}}$, $M_\odot=1.99\times10^{30}\unit{kg}$, $R_\odot=6.96\times10^{8}\unit{m}$, $1\unit{pc}=3.086\times10^{16}\unit{m}$, $1\unit{AU}=1.496\times10^{11}\unit{m}$ and $1\muas=4.85\times10^{-12}\unit{rad}$.
+
+\task{Task 1\quad Dictation in both directions}{10 min}
+\begin{enumerate}[label=(\alph*)]
+  \item \textit{Listen and write.} Your teacher will read six expressions aloud (the script is in the Answers). Write each one down as a formula. Where the reading was ambiguous, write both possibilities.
+  \item \textit{Read and check.} Read these to your teacher, who will write down exactly what you say. Compare the result with the original.\\[4pt]
+  (1) $\displaystyle F=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}$ \qquad
+  (2) $\displaystyle E=\frac{mc^2}{\sqrt{1-v^2/c^2}}$ \qquad
+  (3) $\displaystyle\oint\vec B\cdot d\vec l=\mu_0I$\\[4pt]
+  (4) $\langle x^2\rangle=2Dt$ \qquad
+  (5) $\displaystyle\frac{\partial^2u}{\partial t^2}=c^2\nabla^2u$
+\end{enumerate}
+
+\task{Task 2\quad A dark star in 1783}{15 min}
+Read the passage, then answer the questions.
+
+\begin{tipbox}\small
+In 1783 the English natural philosopher John Michell asked what would happen if light consisted of particles that gravity could slow down. A particle launched from the surface of a star of mass $M$ and radius $R$ escapes only if its speed exceeds
+\[v_{\mathrm{esc}}=\sqrt{\frac{2GM}{R}}.\]
+For a star of uniform density $\rho$, $M=\frac43\pi\rho R^3$, so that $v_{\mathrm{esc}}=R\sqrt{8\pi G\rho/3}$, which grows in proportion to $R$. Michell concluded that a star with the density of the Sun but about 500 times its radius would hold back its own light. Such a body could not be seen, but it might be detected through the motion of luminous bodies orbiting it. \hfill\textit{(After Michell, Phil.\ Trans.\ R.\ Soc.\ 74, 1784)}
+\end{tipbox}
+
+\begin{enumerate}[label=(\alph*)]
+  \item Read the two equations aloud.
+  \item Write a ``where'' clause that defines every symbol in the first equation.
+  \item Calculate $v_{\mathrm{esc}}$ for the Sun. By what factor must the radius grow, at constant density, for $v_{\mathrm{esc}}$ to reach $c$? Compare your answer with Michell's.
+  \item Setting $v_{\mathrm{esc}}=c$ for any star gives a critical radius. Show that it is identical to Eq.~(1) of the Main Text. Give one reason why this agreement should be regarded as partly a coincidence.
+\end{enumerate}
+
+\task{Task 3\quad The anatomy of a real abstract}{15 min}
+The abstract below reports the first image of a black hole. Its wording has been simplified, but its structure and numbers are those of the original, which is freely available online (EHT Collaboration 2019, \textit{Astrophys.\ J.\ Lett.} 875, L1, doi:10.3847/2041-8213/ab0ec7).
+
+\begin{abstractbox}\small
+\textbf{[S1]} A black hole surrounded by glowing, transparent gas is expected to appear as a dark ``shadow'', because light is bent and captured near the event horizon. \textbf{[S2]} To look for this effect, the authors combined radio telescopes across the Earth into a single array, the Event Horizon Telescope, observing at a wavelength of 1.3 mm. \textbf{[S3]} The array produced images, on the scale of the event horizon, of the supermassive black-hole candidate at the centre of the galaxy M87. \textbf{[S4]} They report a bright, asymmetric ring $42\pm3\muas$ in diameter around a central dark region about ten times fainter. \textbf{[S5]} The size of the ring stayed the same over four days of observation and with different methods of calibration and imaging. \textbf{[S6]} The image is consistent with the shadow of a rotating (Kerr) black hole predicted by general relativity, and the brighter side can be explained by gas moving at nearly the speed of light. \textbf{[S7]} Comparison with computer simulations gives a central mass of $(6.5\pm0.7)\times10^{9}M_\odot$. \textbf{[S8]} The authors conclude that the results provide strong evidence for supermassive black holes at the centres of galaxies and open a new way of testing gravity.
+\end{abstractbox}
+
+\begin{enumerate}[label=(\alph*)]
+  \item Assign each sentence to one of the four moves in ¶4 of the Main Text.
+  \item Which sentences report observations, and which report inferences?
+  \item List the words and phrases that signal how strong each claim is. Why do the authors not write ``This proves that M87 contains a black hole''?
+  \item A reader wants to check S7 using S4. Which essential number does the abstract not give?
+\end{enumerate}
+
+\task{Task 4\quad Checking the numbers}{20 min}
+The missing number is the distance to M87, given in a companion paper as $D=16.8\unit{Mpc}$. For a non-rotating black hole, the shadow seen by a distant observer has an angular diameter
+\[\theta_{\mathrm{sh}}=2\sqrt{27}\,\theta_g,\qquad \theta_g=\frac{GM}{c^2D},\]
+where $\theta_g$ is the angle that one gravitational radius subtends at distance $D$. (You will derive the factor $2\sqrt{27}$ in Competition Corner.)
+\begin{enumerate}[label=(\alph*)]
+  \item The angular resolution of a telescope of size $B$ is roughly $\lambda/B$. Estimate it for an array as large as the Earth ($B=1.27\times10^{7}\unit{m}$), in micro-arcseconds. Can such an array resolve the ring in S4?
+  \item Calculate $\theta_g$ for the mass in S7.
+  \item Calculate $\theta_{\mathrm{sh}}$ and compare it with the diameter of the ring.
+  \item Now work backwards. Assume that the ring marks the edge of the shadow, and find the mass from the measured diameter. Compare it with S7. The authors did not use this simple method; suggest one reason why.
+  \item Express the Schwarzschild radius of this black hole in astronomical units, and compare it with the radius of Neptune's orbit (30 AU).
+  \item \textit{If time allows.} Since $M\propto\theta D$, estimate the fractional uncertainty in $M$ from the uncertainty of the ring diameter alone, and then include a 5\% uncertainty in $D$. Compare your result with the uncertainty in S7.
+\end{enumerate}
+
+\Needspace{14\baselineskip}
+\module{Competition Corner}{竞赛角}{课后}
+
+\task{Problem 1\quad The shadow of a black hole (10 points)}{}
+In general relativity, a light ray moving in the equatorial plane of a non-rotating black hole of mass $M$ follows a path $r(\phi)$ that satisfies
+\[\left(\frac{du}{d\phi}\right)^2=\frac{1}{b^2}-u^2\left(1-r_{\mathrm s}u\right),\qquad u=\frac1r,\]
+where $r_{\mathrm s}=2GM/c^2$ and $b$ is the impact parameter, the distance by which the ray would miss the centre if it were not deflected.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item (2 points) Show that, in the limit $r_{\mathrm s}\to0$, the path is a straight line that passes the centre at a distance $b$.
+  \item (3 points) A ray arrives from infinity. It reaches a closest point and escapes again only if $du/d\phi=0$ somewhere along its path. Writing $W(u)=u^2(1-r_{\mathrm s}u)$, find the maximum value of $W$ and the radius at which it occurs. Explain what happens to a ray for which $1/b^2$ exceeds this maximum.
+  \item (2 points) Hence show that rays are captured if $b<b_c=3\sqrt3\,GM/c^2$. What is special about the radius $r=3GM/c^2$?
+  \item (3 points) A distant observer at distance $D$ sees no light from directions with impact parameter $b<b_c$. Show that the dark region has angular diameter $2\sqrt{27}\,GM/(c^2D)$. Explain why it appears larger than the event horizon itself, whose angular diameter would be $2r_{\mathrm s}/D$ without bending.
+\end{enumerate}
+
+\task{Problem 2\quad The smallest length (6 points)}{}
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item (3 points) Find the unique combinations of $\hbar$, $G$ and $c$ that have the dimensions of length, mass and time. These are the Planck length $l_{\mathrm P}$, Planck mass $m_{\mathrm P}$ and Planck time $t_{\mathrm P}$.
+  \item (2 points) Evaluate them, using $\hbar=1.055\times10^{-34}\unit{J\,s}$.
+  \item (1 point) Show that the Schwarzschild radius of a body of mass $m_{\mathrm P}$ is $2l_{\mathrm P}$, and that its reduced Compton wavelength $\hbar/(m_{\mathrm P}c)$ is $l_{\mathrm P}$. Why does this coincidence suggest that neither general relativity nor quantum mechanics alone can describe physics at this scale?
+\end{enumerate}
+
+\module{Output}{学术产出}{A：课内 15 min \quad B：课后}
+
+\sub{A. Speak: one equation in two minutes}
+Choose one equation from this unit, such as Eq.~(1), Michell's escape speed or $\theta_{\mathrm{sh}}$. Without reading from notes, read it aloud, define every symbol, check its dimensions, examine one limit and put in one set of numbers. These phrases may help:
+
+\begin{tipbox}\small
+\textit{This equation gives \dots \quad Here $G$ is \dots and $M$ is \dots \quad Let us first check the dimensions. \quad In the limit as \dots tends to zero, \dots \quad Putting in the numbers for \dots, we find \dots \quad This tells us that \dots}
+\end{tipbox}
+
+\sub{B. Write: a four-move abstract (100--130 words)}
+Write an abstract for a short report on your own work in Task 4. Make all four moves from ¶4, give at least two numbers with units, and use at least one hedge (\textit{consistent with, suggests, within the uncertainty}).
+
+% ---------------- Answers ----------------
+\clearpage
+\module{Answers}{参考答案}{}
+
+\sub{Warm-up}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item E equals m c squared; F equals minus k x; lambda equals h over p. The line is read ``over'' (or ``divided by'').
+  \item $42\muas=42\times4.85\times10^{-12}=2.0\times10^{-10}\unit{rad}$, and $2.0\times10^{-10}\times3.84\times10^{8}\unit{m}\approx0.08\unit{m}$. An object about 8~cm across, the size of an orange, would look this large.
+  \item Title, authors, abstract, introduction, methods, results, discussion (or conclusions), references, and sometimes appendices. With five minutes, read the abstract, then the conclusions and the figures.
+\end{enumerate}
+
+\sub{Word Work}
+1. contradict \quad 2. compressed \quad 3. consistent with \quad 4. distinguish \quad 5. rests on \quad 6. hardly \quad 7.~carried~out \quad 8. interpreted
+
+\sub{Reading Check}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item False (¶1). They shared results through letters and books.
+  \item False (¶3). In the medical journals surveyed it became the majority format only in the 1970s.
+  \item False (¶3). Theoretical papers are freer and may use sections such as ``Model'' or ``Formalism''.
+  \item False (¶8). The first pass is a quick overview; the second pass skips the proofs, and only the third pass goes into full detail.
+  \item The phrase may hide steps that took the authors a long time, so the reader may have to fill in a lengthy derivation.
+  \item Check the dimensions, check the limiting cases, and put in numbers.
+  \item Each figure claims a certain precision, so extra figures claim a precision that the data may not support.
+  \item ``We observe'' reports data. ``Consistent with'' says only that the data do not contradict a model. ``This suggests'' offers a tentative conclusion that goes beyond the data.
+  \item It gives the background (sentence 1), states what the article does, which serves as its method (sentence 2), and states its main claim (sentence 3). There is no numerical result, because this is an essay that argues for a way of reading, not a report of new measurements.
+  \item ``If you cannot read an equation aloud, you have probably not read it at all.'' A referee might ask for evidence, such as studies of how students read equations, or suggest a softer wording such as ``In our experience, readers who cannot \dots''.
+\end{enumerate}
+
+\sub{Language Focus}
+\textbf{A.}
+(1) Vector F equals minus del U (minus grad U). \
+(2) x dot equals v nought cos theta. \
+(3) Delta E delta t is greater than or of the order of h bar. \
+(4) The integral from zero to infinity of e to the minus x squared d x equals root pi over two. \
+(5) The sum from n equals one to infinity of one over n squared equals pi squared over six.
+
+\textbf{B.}
+(1) one point three eight times ten to the minus twenty-three joules per kelvin \
+(2) minus two hundred and seventy-three point one five degrees Celsius \
+(3) nine point eight metres per second squared \
+(4) forty-two plus or minus three micro-arcseconds \
+(5) ten to the minus six
+
+\textbf{C.}
+1. x squared \quad 2. ten to the minus six \quad 3. d y by d x \quad 4. a plus b, all squared \quad 5. \ipa{mjuː} nought \quad 6. ``root L over g'' could mean $\sqrt{L}/g$. Say ``the square root of L over g'' and pause after ``root'', or ``root of L over g, all under the root''.
+
+\sub{Work It Out}
+\textbf{Task 1.}
+(a) Teacher's script. Read each line once at normal speed, then once more.
+\begin{enumerate}[label=(\arabic*)]
+  \item ``T equals two pi root L over g.'' \quad $T=2\pi\sqrt{L/g}$ \note{（故意有歧义：也可写成 $2\pi\sqrt{L}/g$，由量纲可排除后者。）}
+  \item ``p equals rho g h.'' \quad $p=\rho gh$
+  \item ``Omega squared equals k over m.'' \quad $\omega^2=k/m$
+  \item ``The integral from zero to T of P of t d t.'' \quad $\int_0^TP(t)\,dt$
+  \item ``Delta S is greater than or equal to zero.'' \quad $\Delta S\geq0$
+  \item ``x of t equals A e to the minus gamma t cos omega t.'' \quad $x(t)=Ae^{-\gamma t}\cos\omega t$
+\end{enumerate}
+(b) (1) F equals one over four pi epsilon nought, times q one q two over r squared. (2) E equals m c squared over the square root of one minus v squared over c squared. (3) The closed line integral of B dot d l equals mu nought I. (4) The mean of x squared equals two D t. (5) Partial squared u by partial t squared equals c squared del squared u.
+
+\textbf{Task 2.}
+(a) v sub esc equals the square root of two G M over R. \ v sub esc equals R times the square root of eight pi G rho over three.
+
+(b) \dots where $v_{\mathrm{esc}}$ is the escape speed, $G$ is the gravitational constant, and $M$ and $R$ are the mass and radius of the star.
+
+(c) $v_{\mathrm{esc}}=\sqrt{2\times6.67\times10^{-11}\times1.99\times10^{30}/6.96\times10^{8}}=6.18\times10^{5}\unit{m\,s^{-1}}$. Since $v_{\mathrm{esc}}\propto R$ at constant density, the radius must grow by $c/v_{\mathrm{esc}}\approx485$, close to Michell's ``about 500''.\\
+\note{Michell 本人算得 497 倍，差别来自他所用的光速和太阳数据。}
+
+(d) $c=\sqrt{2GM/R}$ gives $R=2GM/c^2=r_{\mathrm s}$. The agreement is partly a coincidence because the reasoning is wrong in modern terms: light is not a particle slowed by gravity, its speed is always $c$ locally, and $r_{\mathrm s}$ in general relativity comes from a different theory. Newtonian gravity simply happens to give the same combination, which dimensional analysis already makes likely, with the same factor of 2.
+
+\textbf{Task 3.}
+(a) Background: S1. Method: S2--S3. Result: S4--S5 (and S7). Implication: S6--S8, with S6 and S7 interpreting the result and S8 stating its broader significance.
+
+(b) Observations: S4 and S5. Inferences: S6, S7 and S8. S7 depends on a model, since the mass comes from comparison with simulations.\\
+\note{严格地说，S4 的“环”也是经过数据处理重建出来的图像，观测与推断之间并不总有清晰的界线。}
+
+(c) ``is expected to'', ``candidate'', ``is consistent with'', ``can be explained by'', ``strong evidence''. A single image cannot rule out every alternative, and the interpretation rests on general relativity and on simulations. ``Strong evidence'' is the honest strength of the claim.
+
+(d) The distance to M87.
+
+\textbf{Task 4.}
+(a) $\lambda/B=1.3\times10^{-3}/1.27\times10^{7}=1.0\times10^{-10}\unit{rad}\approx21\muas$. The ring is about two resolution elements across, so it can be resolved, but only just.\\
+\note{用衍射极限 $1.22\lambda/B$ 得约 $26\muas$，结论不变。}
+
+(b) $D=16.8\times10^{6}\times3.086\times10^{16}=5.18\times10^{23}\unit{m}$. $\theta_g=\dfrac{6.67\times10^{-11}\times6.5\times10^{9}\times1.99\times10^{30}}{(3.00\times10^{8})^2\times5.18\times10^{23}}=1.85\times10^{-11}\unit{rad}=3.8\muas$, the value quoted by the authors.
+
+(c) $\theta_{\mathrm{sh}}=10.39\times3.8=39.6\muas$, which agrees with $42\pm3\muas$ to within the uncertainty.
+
+(d) $M=\dfrac{42}{39.6}\times6.5\times10^{9}M_\odot\approx6.9\times10^{9}M_\odot$, about 6\% above S7. The bright ring is emitted by gas just outside the shadow and is broadened by the imaging, so its diameter need not equal $\theta_{\mathrm{sh}}$ exactly. The authors used simulations to calibrate the ratio of ring diameter to $\theta_g$ (about 11 rather than 10.4).
+
+(e) $r_{\mathrm s}=2GM/c^2=1.92\times10^{13}\unit{m}=128\unit{AU}$, about four times the radius of Neptune's orbit. The whole planetary system of the Sun would fit inside the event horizon.
+
+(f) $3/42=7\%$ from the ring; combined with 5\% in quadrature, $\sqrt{7^2+5^2}\approx9\%$. The stated $0.7/6.5=11\%$ is larger, because it also includes the systematic uncertainty of the calibration in (d).
+
+\sub{Competition Corner}
+\textbf{Problem 1.}
+
+A. With $r_{\mathrm s}=0$, $(du/d\phi)^2=1/b^2-u^2$, whose solution is $u=\sin(\phi-\phi_0)/b$. Then $r\sin(\phi-\phi_0)=b$, the equation of a straight line at distance $b$ from the origin.
+
+B. $W'(u)=2u-3r_{\mathrm s}u^2=0$ gives $u=\dfrac{2}{3r_{\mathrm s}}$, i.e.\ $r=\dfrac32r_{\mathrm s}=\dfrac{3GM}{c^2}$, and $W_{\max}=\dfrac{4}{9r_{\mathrm s}^2}\cdot\dfrac13=\dfrac{4}{27r_{\mathrm s}^2}$. If $1/b^2>W_{\max}$, then $(du/d\phi)^2>0$ everywhere, so $u$ keeps increasing: the ray never turns back and falls into the black hole.
+
+C. $b_c=W_{\max}^{-1/2}=\dfrac{3\sqrt3}{2}r_{\mathrm s}=3\sqrt3\,\dfrac{GM}{c^2}$. At $r=3GM/c^2$ light can travel in an unstable circular orbit; this is the photon sphere.
+
+D. The captured rays fill a disc of radius $b_c$ as seen from far away, so the angular diameter is $2b_c/D=6\sqrt3\,GM/(c^2D)=2\sqrt{27}\,GM/(c^2D)$. Gravity bends rays towards the hole, so rays aimed even well outside the horizon ($b_c\approx2.6r_{\mathrm s}$) are captured. The shadow is therefore $2.6$ times wider than the horizon would appear without bending.\\
+\note{M87 的黑洞在转动，Kerr 黑洞的阴影大小随自转和视角变化，但与此相差不到 10\%，所以 Task 4 用不转动的公式是合理的近似。}
+
+\textbf{Problem 2.}
+
+A. $l_{\mathrm P}=\sqrt{\hbar G/c^3}$, \ $m_{\mathrm P}=\sqrt{\hbar c/G}$, \ $t_{\mathrm P}=\sqrt{\hbar G/c^5}$.
+
+B. $l_{\mathrm P}=1.6\times10^{-35}\unit{m}$, \ $m_{\mathrm P}=2.2\times10^{-8}\unit{kg}$, \ $t_{\mathrm P}=5.4\times10^{-44}\unit{s}$.
+
+C. $2Gm_{\mathrm P}/c^2=2\sqrt{\hbar G/c^3}=2l_{\mathrm P}$ and $\hbar/(m_{\mathrm P}c)=\sqrt{\hbar G/c^3}=l_{\mathrm P}$. At this scale, the length below which gravity traps everything and the length below which quantum effects dominate are the same, so both theories are needed at once, and no tested theory combines them.
+
+\sub{Output B: a model abstract}
+\begin{tipbox}\small
+The Event Horizon Telescope has reported a ring $42\pm3\muas$ in diameter around the black hole in M87 and inferred a mass of $(6.5\pm0.7)\times10^{9}M_\odot$. We check whether these numbers are consistent with one another using simple estimates. An array the size of the Earth observing at 1.3 mm has a resolution of about $20\muas$, sufficient to resolve the ring. For the reported mass and a distance of 16.8 Mpc, the shadow of a non-rotating black hole is predicted to be $40\muas$ across, in agreement with the measured ring. Working backwards gives a mass of $6.9\times10^{9}M_\odot$, about 6\% higher than the published value. This difference lies within the stated uncertainty and suggests that the ring lies slightly outside the edge of the shadow.
+\end{tipbox}
+\note{约 120 词。背景（第 1 句）、方法（第 2 句）、结果（第 3–5 句）、意义（第 6 句）。}
+
+\end{document}
