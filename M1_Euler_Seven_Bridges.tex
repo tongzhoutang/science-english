@@ -1,0 +1,668 @@
+% Unit M1. Compile from science-english/ with:  xelatex M1_Euler_Seven_Bridges.tex  (twice)
+\documentclass[11pt,a4paper]{article}
+\usepackage{common/lod}
+\hypersetup{pdftitle={The Language of Discovery - Unit M1},pdfauthor={}}
+
+\begin{document}
+
+\unittitle[Part II Mathematics]{M1}{Crossing Every Bridge Once}{走遍七座桥：Euler 与图的诞生}{改编自 L. Euler, \textit{Comment.\ Acad.\ Sci.\ Petrop.} 8 (1736/1741) \quad 难度 ★ \quad 数学考点：图论、奇偶性、充要条件与构造证明}
+
+\sub{本单元目标}
+\begin{itemize}
+  \item \textbf{语言}：掌握英文数学定义的常用写法（\textit{is defined as, we say that \dots if, is called, denoted by}），理解定义中的 \textit{if} 与定理中充要条件的区别。
+  \item \textbf{词汇}：掌握约 50 个图论与数学论证常用词条，区分 \textit{walk, trail, circuit} 等相近术语。
+  \item \textbf{数理}：掌握握手引理与度数奇偶判据，独立完成欧拉回路必要性和充分性（Hierholzer 构造法）的完整证明。
+  \item \textbf{学术能力}：学会像审稿人一样检查定理中的隐含前提（如连通性与孤立顶点），写出规范的英文定义与证明。
+\end{itemize}
+
+\sub{学习安排（共约 3 小时 40 分钟，其中课内 2 小时）}
+\begin{center}
+\small
+\begin{tabular}{p{1.2cm}p{5.8cm}p{1.4cm}p{6.3cm}}
+\toprule
+\headrow 阶段 & 内容 & 时间 & 要求 \\
+\midrule
+课前 & Main Text 通读，Vocabulary 预习 & 40 min & 带着 Reading Check 的问题读，试着用笔画一遍七桥 \\
+\midrule
+\multirow{5}{*}{课内} & Warm-up 与预习检查 & 10 min & 口头讨论与手绘尝试 \\
+ & 精读难点段落（¶5、¶7、¶9），Reading Check & 25 min & 说清论证结构，找出论文的两个缺口 \\
+ & Language Focus & 10 min & 数学定义的句式、改错与充要条件辨析 \\
+ & Work It Out & 60 min & 用英文完成计数、15 桥实例与充分性证明 \\
+ & Output A：口头讲解 & 15 min & 2 分钟板书讲解一个证明 \\
+\midrule
+课后 & Competition Corner、Output B、词汇复习 & 约 1 h & 书面完成 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+本单元没有 Code Lab。
+
+\module{Warm-up}{热身}{课内 · 10 min}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Try it first.} Look at the map in Fig.~\ref{fig:bridges}a and trace a walk with your finger that crosses every bridge once and only once. Spend one minute trying. When you get stuck, ask: what is stopping you — the shape of the river, or something much simpler?
+  \item \textbf{The envelope puzzle.} Sketch a square topped by a triangle, with both diagonals of the square drawn in (five corners, eight line segments). Can you draw the figure in one continuous stroke without lifting the pen or retracing any line? Where must you start and end? What changes if you remove the roof?
+  \item \textbf{Explaining over the telephone.} Suppose you have to describe the Königsberg puzzle to a friend without sending a drawing. Which details of the city (the lengths of the bridges, the widths of the islands, the names of the streets) can you safely leave out, and which must you keep?
+\end{enumerate}
+
+\clearpage
+\maintextlayout
+\setcounter{lodpara}{0}
+
+\module{Main Text}{正文}{课前 · 40 min}
+
+{\centering\sffamily\Large\bfseries\color{lodnavy} Seven Bridges and the Geometry of Position\par}
+\vspace{6pt}
+
+\begin{abstractbox}
+\small\textbf{Abstract.} In 1735 Leonhard Euler solved a popular puzzle from the city of Königsberg: can a walker cross all seven of its bridges exactly once? This article reconstructs his argument and examines what he left unfinished. By stripping away distances and shapes, Euler reduced the map to a counting problem on letter sequences, establishing a necessary condition on the parity of bridge counts at each region. Modern graph theory expresses this rule in terms of vertex degrees. Yet Euler never explicitly required the graph to be connected, nor did he complete the proof of sufficiency—a gap closed only in 1873 by Carl Hierholzer.
+\end{abstractbox}
+
+\artsec{1\quad Introduction}
+
+\pn In the eighteenth century, the Prussian city of Königsberg (now Kaliningrad) lay along the river Pregel, which split around the island of Kneiphof and divided the town into four land regions, $A$, $B$, $C$ and $D$, linked by seven bridges (Fig.~\ref{fig:bridges}a). Residents wondered whether one could take a walk that crossed every bridge once and only once. Notice what the puzzle did \textit{not} \gl{specify}{明确说明、规定}specify: the walker was not required to return to the starting point.
+
+\pn The question reached Leonhard Euler in St.\ Petersburg, who presented his solution to the Academy on 26 August 1735; it appeared in the 1736 volume of its journal (printed in 1741) under the title \textit{Solutio problematis ad geometriam situs pertinentis}. Euler recalled a phrase of Leibniz's: \textit{geometria situs}, the geometry of position. Ordinary geometry measures lengths, angles and areas, all of which are \gl{irrelevant}{无关的}irrelevant here. The answer depends \gl{solely}{仅仅、完全地}solely on which regions are linked to which.
+
+\artsec{2\quad Stripping away the map}
+
+\pn Popular accounts often say that Euler invented graph theory by drawing four dots and seven lines. In fact, his paper contains no such diagram. The first abstract drawing of Königsberg as points and curves appeared only in 1892, in W. W. Rouse Ball's \textit{Mathematical Recreations}. Euler worked instead with schematic maps and \gl{sequence}{序列}sequences of capital letters.
+
+\pn To \gl{represent}{表示}represent a walk, Euler wrote down the region where it began, followed by each region entered after crossing a bridge. Crossing one bridge requires two letters, such as $AB$; crossing two requires three; and in general, a walk across $m$ bridges \gl{correspond to}{对应于}corresponds to a sequence of $m+1$ letters. Any solution to the Königsberg puzzle must therefore be written with $7+1=8$ letters.
+
+\pn How many times must a given letter appear? Consider a region $X$ served by $k$ bridges. Whenever the walker passes through $X$ in the middle of the walk, one bridge is used to enter and another to leave, accounting for two bridges per appearance. Only the first and last letters of the sequence account for a single bridge each. Hence if $k$ is odd, say $k=2r+1$, the letter $X$ must appear $(k+1)/2$ times in the sequence. For Königsberg, Table~\ref{tab:euler} shows that the four regions require $3+2+2+2=9$ letters in all. Since a walk across seven bridges allows only 8 letters, no such walk exists.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.55\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.86,font=\footnotesize]
+  % River water background
+  \fill[lodnavy!14,rounded corners=4pt] (-3.2,-2.1) rectangle (3.2,2.1);
+  % Bank B (north)
+  \fill[orange!14] (-3.2,2.1) -- (3.2,2.1) -- (3.2,1.15)
+    .. controls (1.6,1.15) and (1.1,1.35) .. (0.1,1.25)
+    .. controls (-1.1,1.15) and (-2.0,1.05) .. (-3.2,1.05) -- cycle;
+  \draw[lodnavy!70,line width=0.6pt] (-3.2,1.05)
+    .. controls (-2.0,1.05) and (-1.1,1.15) .. (0.1,1.25)
+    .. controls (1.1,1.35) and (1.6,1.15) .. (3.2,1.15);
+  % Bank C (south)
+  \fill[orange!14] (-3.2,-2.1) -- (3.2,-2.1) -- (3.2,-1.15)
+    .. controls (1.6,-1.15) and (1.1,-1.35) .. (0.1,-1.25)
+    .. controls (-1.1,-1.15) and (-2.0,-1.05) .. (-3.2,-1.05) -- cycle;
+  \draw[lodnavy!70,line width=0.6pt] (-3.2,-1.05)
+    .. controls (-2.0,-1.05) and (-1.1,-1.15) .. (0.1,-1.25)
+    .. controls (1.1,-1.35) and (1.6,-1.15) .. (3.2,-1.15);
+  % Island A (Kneiphof)
+  \fill[orange!22] (-0.75,0) ellipse (1.25 and 0.62);
+  \draw[lodnavy!70,line width=0.6pt] (-0.75,0) ellipse (1.25 and 0.62);
+  % Eastern landmass D
+  \fill[orange!18] (3.2,0.58) -- (1.65,0.55)
+    .. controls (1.15,0.48) and (1.15,-0.48) .. (1.65,-0.55)
+    -- (3.2,-0.58) -- cycle;
+  \draw[lodnavy!70,line width=0.6pt] (3.2,0.58) -- (1.65,0.55)
+    .. controls (1.15,0.48) and (1.15,-0.48) .. (1.65,-0.55)
+    -- (3.2,-0.58);
+  % Bridges (7)
+  \draw[lodrust,line width=2.0pt] (-1.35,0.52) -- (-1.35,1.18);
+  \node[lodrust,left] at (-1.38,0.86) {$a$};
+  \draw[lodrust,line width=2.0pt] (-0.15,0.52) -- (-0.15,1.28);
+  \node[lodrust,right] at (-0.12,0.88) {$b$};
+  \draw[lodrust,line width=2.0pt] (-1.35,-0.52) -- (-1.35,-1.18);
+  \node[lodrust,left] at (-1.38,-0.86) {$c$};
+  \draw[lodrust,line width=2.0pt] (-0.15,-0.52) -- (-0.15,-1.28);
+  \node[lodrust,right] at (-0.12,-0.88) {$d$};
+  \draw[lodrust,line width=2.0pt] (0.45,0) -- (1.30,0);
+  \node[lodrust,above] at (0.88,0.03) {$e$};
+  \draw[lodrust,line width=2.0pt] (2.05,0.52) -- (2.05,1.25);
+  \node[lodrust,right] at (2.08,0.88) {$f$};
+  \draw[lodrust,line width=2.0pt] (2.05,-0.52) -- (2.05,-1.25);
+  \node[lodrust,right] at (2.08,-0.88) {$g$};
+  % Region labels
+  \node[lodnavy,font=\bfseries\small] at (-0.75,0) {$A$};
+  \node[lodnavy,font=\bfseries\small] at (0.55,1.68) {$B$};
+  \node[lodnavy,font=\bfseries\small] at (0.55,-1.68) {$C$};
+  \node[lodnavy,font=\bfseries\small] at (2.55,0) {$D$};
+  \node[lodgray,font=\scriptsize\itshape] at (-2.55,0) {Pregel};
+\end{tikzpicture}\\[2pt]
+{\footnotesize (a)}
+\end{minipage}%
+\begin{minipage}[c]{0.45\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.92,font=\footnotesize]
+  \coordinate (A) at (-1.15,0);
+  \coordinate (B) at (0.15,1.45);
+  \coordinate (C) at (0.15,-1.45);
+  \coordinate (D) at (1.55,0);
+  % Edges
+  \draw[lodnavy,thick] (A) to[bend left=24] node[above left,lodrust,inner sep=1.5pt]{$a$} (B);
+  \draw[lodnavy,thick] (A) to[bend right=20] node[below right,lodrust,inner sep=1.5pt]{$b$} (B);
+  \draw[lodnavy,thick] (A) to[bend left=20] node[above right,lodrust,inner sep=1.5pt]{$c$} (C);
+  \draw[lodnavy,thick] (A) to[bend right=24] node[below left,lodrust,inner sep=1.5pt]{$d$} (C);
+  \draw[lodnavy,thick] (A) -- node[above,lodrust,inner sep=1.5pt]{$e$} (D);
+  \draw[lodnavy,thick] (B) to[bend left=14] node[above right,lodrust,inner sep=1.5pt]{$f$} (D);
+  \draw[lodnavy,thick] (C) to[bend right=14] node[below right,lodrust,inner sep=1.5pt]{$g$} (D);
+  % Vertices
+  \foreach \p/\lbl/\pos in {A/{$A$ (5)}/left,B/{$B$ (3)}/above,C/{$C$ (3)}/below,D/{$D$ (3)}/right}{
+    \fill[lodnavy] (\p) circle (3.2pt);
+    \node[\pos=3pt,lodnavy] at (\p) {\textbf{\lbl}};
+  }
+\end{tikzpicture}\\[2pt]
+{\footnotesize (b)}
+\end{minipage}
+\caption{(a) Schematic map of Königsberg's four regions and seven bridges, after Euler (1736). (b) The modern multigraph representation, with vertex degrees in brackets.}
+\label{fig:bridges}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Euler's letter count for the seven bridges of Königsberg.}
+\label{tab:euler}
+\begin{tabular}{cccc}
+\toprule
+\headrow Region & Bridges $k$ & Minimum appearances $(k+1)/2$ & Note \\
+\midrule
+$A$ (Kneiphof) & 5 & 3 & odd \\
+$B$ (north bank) & 3 & 2 & odd \\
+$C$ (south bank) & 3 & 2 & odd \\
+$D$ (eastern bank) & 3 & 2 & odd \\
+\midrule
+Total & $2\times 7 = 14$ & $9 > 7 + 1$ & impossible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\artsec{3\quad From letters to graphs}
+
+\pn Modern mathematics replaces letter counting with a cleaner set of definitions. A graph (strictly, a \gl{multigraph}{多重图}multigraph, since two points may be joined by several bridges) consists of a set $V$ of \gl{vertex}{顶点（复数 vertices）}vertices and a set $E$ of edges connecting pairs of vertices (Fig.~\ref{fig:bridges}b). The degree of a vertex $v$, written $\deg(v)$, is the number of edges \gl{incident to}{与……关联的}incident to $v$. A walk is an alternating sequence of vertices and edges; a \gl{trail}{迹（边不重复的途径）}trail is a walk that uses no edge more than once. A trail is closed if it starts and ends at the same vertex, and \textit{Eulerian} if it \gl{traverse}{遍历、穿过}traverses every edge of the graph. A closed Eulerian trail is called an \textit{Eulerian circuit}.
+
+\pn Every edge has two \gl{endpoint}{端点}endpoints, so summing the degrees of all vertices counts each edge twice:
+\begin{equation}
+  \sum_{v\in V} \deg(v) = 2|E|.
+  \label{eq:handshake}
+\end{equation}
+This simple \gl{identity}{恒等式}identity—often called the \gl{handshaking lemma}{握手引理}handshaking lemma—immediately implies that the number of vertices of odd degree is always even. Now consider an Eulerian trail. Each visit to an \gl{intermediate}{中间的}intermediate vertex uses two incident edges, one to enter and one to leave, so every intermediate vertex must have even degree. Only the start and end vertices can have odd degree. Therefore, a graph that admits an Eulerian trail has either zero odd vertices (if the trail is closed) or two (if it is open).
+
+\artsec{4\quad What Euler left unfinished}
+
+\pn Euler thus proved that having zero or two vertices of odd degree is necessary for an Eulerian trail, and he went on to \gl{assert}{断言、声称}assert that it is also \gl{sufficient}{充分的}sufficient. Yet a careful referee of his 1736 paper would raise two \gl{objection}{反对意见、异议}objections. First, Euler never stated explicitly that the graph must be connected (ignoring isolated vertices). Two separate triangles have every vertex of degree 2, yet no single trail can traverse both; connectivity was assumed only \gl{implicitly}{隐含地}implicitly.
+
+\pn Second, Euler did not give a complete proof of sufficiency. That gap stood for more than a century until Carl Hierholzer supplied a \gl{constructive}{构造性的}constructive proof, published \gl{posthumously}{逝世后出版地}posthumously in 1873. Suppose a finite connected graph has every vertex of even degree. Starting from any vertex, walk along unused edges until you can go no further; because every degree is even, you can get stuck only at the starting vertex, forming a closed trail. If unused edges remain, connectivity guarantees that some vertex on the trail touches an unused edge. Repeating the procedure from that vertex yields a second closed trail, which can be \gl{splice}{拼接、衔接}spliced into the first at the shared vertex (Fig.~\ref{fig:splice}). Repeating until no edges remain produces an Eulerian circuit.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.92,font=\footnotesize]
+  % C1 (left cycle, navy)
+  \coordinate (u) at (0,0);
+  \coordinate (a) at (-1.55,0.92);
+  \coordinate (b) at (-1.55,-0.92);
+  % C2 (right cycle, rust)
+  \coordinate (c) at (1.55,0.92);
+  \coordinate (d) at (1.55,-0.92);
+  \draw[lodnavy,thick,-{Stealth}] (u) -- (a);
+  \draw[lodnavy,thick,-{Stealth}] (a) -- (b);
+  \draw[lodnavy,thick,-{Stealth}] (b) -- (u);
+  \draw[lodrust,thick,dashed,-{Stealth}] (u) -- (c);
+  \draw[lodrust,thick,dashed,-{Stealth}] (c) -- (d);
+  \draw[lodrust,thick,dashed,-{Stealth}] (d) -- (u);
+  \foreach \p in {a,b}{\fill[lodnavy] (\p) circle (2.6pt);}
+  \foreach \p in {c,d}{\fill[lodrust] (\p) circle (2.6pt);}
+  \fill[lodnavy] (u) circle (3.5pt);
+  \node[above=4pt,lodnavy] at (u) {\textbf{$u$}};
+  \node[lodnavy] at (-0.98,0) {$C_1$};
+  \node[lodrust] at (0.98,0) {$C_2$};
+\end{tikzpicture}\\[3pt]
+{\footnotesize (a) Two edge-disjoint closed trails meeting at $u$}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.92,font=\footnotesize]
+  \coordinate (u) at (0,0);
+  \coordinate (a) at (-1.55,0.92);
+  \coordinate (b) at (-1.55,-0.92);
+  \coordinate (c) at (1.55,0.92);
+  \coordinate (d) at (1.55,-0.92);
+  \draw[lodnavy,thick,-{Stealth}] (b) -- node[below right,inner sep=2pt,pos=0.45]{\scriptsize 1} (u);
+  \draw[lodrust,thick,-{Stealth}] (u) -- node[above left,inner sep=2pt,pos=0.55]{\scriptsize 2} (c);
+  \draw[lodrust,thick,-{Stealth}] (c) -- node[right,inner sep=2pt]{\scriptsize 3} (d);
+  \draw[lodrust,thick,-{Stealth}] (d) -- node[below left,inner sep=2pt,pos=0.45]{\scriptsize 4} (u);
+  \draw[lodnavy,thick,-{Stealth}] (u) -- node[above right,inner sep=2pt,pos=0.55]{\scriptsize 5} (a);
+  \draw[lodnavy,thick,-{Stealth}] (a) -- node[left,inner sep=2pt]{\scriptsize 6} (b);
+  \foreach \p in {a,b,c,d}{\fill[lodnavy] (\p) circle (2.6pt);}
+  \fill[lodrust] (u) circle (3.5pt);
+  \node[above=4pt,lodrust] at (u) {\textbf{$u$}};
+\end{tikzpicture}\\[3pt]
+{\footnotesize (b) Spliced into one closed trail (steps 1--6)}
+\end{minipage}
+\caption{Hierholzer's splicing step. Detouring around $C_2$ at the shared vertex $u$ merges two closed trails into a single larger one.}
+\label{fig:splice}
+\end{figure}
+
+\pn What began as a \gl{recreational}{趣味的、娱乐性的}recreational puzzle in Prussia became a template for modern mathematics: discard irrelevant \gl{metric}{度量的、与距离有关的}metric detail, choose sharp definitions, prove necessity cleanly, and never assume that the \gl{converse}{逆命题}converse \gl{come for free}{无须额外付出便成立}comes for free. Today Eulerian trails appear in snowplough routing, circuit-board layout and genome assembly, where reconstructing a DNA sequence from short overlapping reads reduces to finding a trail in a vast directed graph.
+
+\artsec{References}
+{\footnotesize\raggedright
+Ball, W. W. R. (1892). \textit{Mathematical Recreations and Problems of Past and Present Times}. London: Macmillan.\par
+Euler, L. (1736/1741). Solutio problematis ad geometriam situs pertinentis. \textit{Commentarii Academiae Scientiarum Imperialis Petropolitanae} 8, 128--140. (Eneström index E53; presented 26 August 1735.)\par
+Hierholzer, C. (1873). Ueber die Möglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren. \textit{Mathematische Annalen} 6, 30--32.\par
+Hopkins, B., \& Wilson, R. (2004). The truth about Königsberg. \textit{The College Mathematics Journal} 35(3), 198--207.\par}
+
+\clearpage
+\normallayout
+
+\module{Vocabulary}{词汇}{课前预习 · 课后复习}
+
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.8cm}}
+\toprule
+\headrow Word & 释义 & Collocation / example \\
+\midrule
+\endfirsthead
+\toprule
+\headrow Word & 释义 & Collocation / example \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{l}{\sffamily\bfseries\color{lodnavy}A. General academic words 通用学术词} \\[2pt]
+specify \ipa{ˈspesɪfaɪ} & v. 明确说明、规定 & The puzzle does not specify the starting point. \\
+irrelevant \ipa{ɪˈreləvənt} & adj. 无关的 & Lengths and angles are irrelevant here. \\
+solely \ipa{ˈsəʊlli} & adv. 仅仅、完全地 & depend solely on connectivity \\
+represent \ipa{ˌreprɪˈzent} & v. 表示、代表 & represent a walk as a sequence of letters \\
+sequence \ipa{ˈsiːkwəns} & n. 序列、次序 & a sequence of eight letters \\
+correspond to \ipa{ˌkɒrəˈspɒnd tuː} & phr. 对应于 & Each bridge corresponds to an edge. \\
+require \ipa{rɪˈkwaɪə} & v. 需要、要求 & Crossing $m$ bridges requires $m+1$ letters. \\
+consist of \ipa{kənˈsɪst ɒv} & phr. 由……组成 & A graph consists of vertices and edges. \\
+strictly \ipa{ˈstrɪktli} & adv. 严格地说 & strictly speaking, a multigraph \\
+intermediate \ipa{ˌɪntəˈmiːdiət} & adj. 中间的、居中的 & every intermediate vertex on the trail \\
+necessary \ipa{ˈnesəsəri} & adj. 必要的 & a necessary condition for existence \\
+sufficient \ipa{səˈfɪʃnt} & adj. 充分的 & necessary and sufficient conditions \\
+assert \ipa{əˈsɜːt} & v. 断言、声称 & assert a result without proof \\
+objection \ipa{əbˈdʒekʃn} & n. 反对意见、异议 & raise two objections to the paper \\
+explicitly \ipa{ɪkˈsplɪsɪtli} & adv. 明确地 & state an assumption explicitly \\
+implicitly \ipa{ɪmˈplɪsɪtli} & adv. 隐含地、暗中地 & connectivity was assumed implicitly \\
+guarantee \ipa{ˌɡærənˈtiː} & v. 保证 & Connectivity guarantees a shared vertex. \\
+procedure \ipa{prəˈsiːdʒə} & n. 步骤、程序 & repeat the procedure until no edges remain \\
+discard \ipa{dɪˈskɑːd} & v. 舍弃、抛弃 & discard irrelevant metric detail \\
+reduce to \ipa{rɪˈdjuːs tuː} & phr. 归结为、化归为 & The problem reduces to finding a trail. \\[4pt]
+\multicolumn{3}{l}{\sffamily\bfseries\color{lodnavy}B. Technical terms 专业术语} \\[2pt]
+graph \ipa{ɡrɑːf} & n. 图 & a finite undirected graph $G=(V,E)$ \\
+multigraph \ipa{ˈmʌltiɡrɑːf} & n. 多重图 & a multigraph allowing parallel edges \\
+vertex \ipa{ˈvɜːteks}, pl. vertices \ipa{ˈvɜːtɪsiːz} & n. 顶点 & a vertex of odd degree \\
+edge \ipa{edʒ} & n. 边 & an edge joining $u$ and $v$ \\
+degree \ipa{dɪˈɡriː} & n. 度数 & The degree of $v$, written $\deg(v)$ \\
+incident to \ipa{ˈɪnsɪdənt tuː} & adj. 与……关联的 & edges incident to a vertex \\
+endpoint \ipa{ˈendpɔɪnt} & n. 端点 & Every edge has two endpoints. \\
+walk \ipa{wɔːk} & n. 途径、游走 & an alternating sequence of vertices and edges \\
+trail \ipa{treɪl} & n. 迹（边不重复） & an Eulerian trail traverses every edge once \\
+circuit \ipa{ˈsɜːkɪt} & n. 回路、闭迹 & a closed Eulerian trail is an Eulerian circuit \\
+connected \ipa{kənˈektɪd} & adj. 连通的（n. connectivity） & a connected graph with no isolated vertices \\
+isolated \ipa{ˈaɪsəleɪtɪd} & adj. 孤立的 & an isolated vertex has degree zero \\
+parity \ipa{ˈpærəti} & n. 奇偶性 & the parity of the degree \\
+identity \ipa{aɪˈdentəti} & n. 恒等式 & the degree-sum identity $\sum\deg(v)=2|E|$ \\
+lemma \ipa{ˈlemə} & n. 引理 & the handshaking lemma \\
+theorem \ipa{ˈθɪərəm} & n. 定理 & state and prove a theorem \\
+converse \ipa{ˈkɒnvɜːs} & n. 逆命题 & The converse does not come for free. \\
+counterexample \ipa{ˌkaʊntərɪɡˈzɑːmpl} & n. 反例 & give a counterexample to disprove the claim \\
+constructive \ipa{kənˈstrʌktɪv} & adj. 构造性的 & a constructive proof yields an algorithm \\
+directed graph \ipa{daɪˈrektɪd ɡrɑːf} & n. 有向图（简称 digraph） & a directed graph with in-degree and out-degree \\[4pt]
+\multicolumn{3}{l}{\sffamily\bfseries\color{lodnavy}C. Advanced words 进阶词} \\[2pt]
+strip away \ipa{strɪp əˈweɪ} & phr. 剥去、剔除 & strip away distances and shapes \\
+recreational \ipa{ˌrekriˈeɪʃənl} & adj. 趣味的、娱乐性的 & a recreational puzzle \\
+traverse \ipa{trəˈvɜːs} & v. 遍历、穿过 & traverse every edge exactly once \\
+posthumously \ipa{ˈpɒstjʊməsli} & adv. 逝世后出版地 & published posthumously in 1873 \\
+splice \ipa{splaɪs} & v. 拼接、衔接 & splice one closed trail into another \\
+template \ipa{ˈtempleɪt} & n. 模板、范式 & a template for modern mathematics \\
+metric \ipa{ˈmetrɪk} & adj. 度量的、与距离有关的 & metric properties such as length and angle \\
+come for free \ipa{kʌm fə friː} & phr. 无须额外付出便成立 & Sufficiency does not come for free. \\
+handshaking lemma \ipa{ˈhændʃeɪkɪŋ ˈlemə} & n. 握手引理 & By the handshaking lemma, $\sum\deg(v)$ is even. \\
+overlap \ipa{ˌəʊvəˈlæp} & v./n. 重叠 & short overlapping DNA reads \\
+\end{longtable}
+\normalsize
+
+\sub{Word Work}
+Complete each sentence with one word or phrase from the list, changing its form where necessary.
+
+{\small\textit{sufficient \quad counterexample \quad discard \quad explicitly \quad traverse \quad correspond to \quad splice \quad reduce to}}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Having all degrees even is necessary for an Eulerian circuit, but it is not \underline{\hspace{2cm}} unless the graph is connected.
+  \item A single \underline{\hspace{2cm}} is enough to show that a general statement is false.
+  \item In modelling the bridges, Euler \underline{\hspace{2cm}} the lengths of the roads and kept only their connections.
+  \item The theorem should state \underline{\hspace{2cm}} whether loops and parallel edges are allowed.
+  \item Each letter in Euler's sequence \underline{\hspace{2cm}} one of the four land regions of the city.
+  \item A closed walk that \underline{\hspace{2cm}} every edge exactly once is called an Eulerian circuit.
+  \item Hierholzer's proof \underline{\hspace{2cm}} a second closed trail into the first at a shared vertex.
+  \item Many routing problems in engineering \underline{\hspace{2cm}} finding a trail in a suitable graph.
+\end{enumerate}
+
+\module{Reading Check}{阅读理解}{课内 · 与精读合计 25 min}
+
+\sub{A. True or false? Give the paragraph that supports your answer.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item The original Königsberg puzzle required the walker to finish at the starting point.
+  \item Euler's 1736 paper introduced the modern drawing of vertices and edges for the seven bridges.
+  \item In any finite graph, the number of vertices of odd degree must be even.
+  \item Euler gave complete proofs of both the necessity and the sufficiency of his degree criterion.
+\end{enumerate}
+
+\sub{B. Answer in one or two sentences of English.}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Why did Euler connect the seven-bridge puzzle to Leibniz's \textit{geometria situs} (¶2)?
+  \item Why must a walk that crosses seven bridges once each be represented by eight letters rather than seven (¶4)?
+  \item How does Eq.~\eqref{eq:handshake} imply that the number of odd-degree vertices is always even (¶7)?
+  \item What two objections would a careful referee raise to Euler's 1736 paper (¶8--¶9)?
+\end{enumerate}
+
+\sub{C. Thinking like a referee.}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Suppose a student writes: ``A graph has an Eulerian circuit if and only if every vertex has even degree.'' Give a counterexample that disproves this statement, and rewrite it so that it is true.
+  \item Paragraph 9 outlines Hierholzer's proof for a connected graph with \textit{no} odd vertices. Explain in two or three sentences how you can deduce the case of \textit{exactly two} odd vertices from it without repeating the whole splicing argument.
+\end{enumerate}
+
+\module{Language Focus}{语言聚焦：数学定义的写法}{课内 · 10 min}
+
+数学论文与物理论文的一个显著区别，在于\textbf{先下定义，再证定理}。英文数学定义高度程式化，用对这几个句型，就能写出干净准确的数学英语。
+
+\vspace{-6pt}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+\headrow Pattern & Example & 注意 \\
+\midrule
+A \textit{term} is a \textit{class} that \dots & A trail is a walk that uses no edge more than once. & 属加种差，最标准的定义法 \\
+A \textit{term} consists of \dots & A graph consists of a set $V$ of vertices and a set $E$ of edges. & 按构成要素定义，不用主动的 contains 替代 \\
+We say that $X$ is \textit{adj.} if \dots & We say that a graph is connected if there is a path between any two vertices. & 定义中的 \textbf{if 默认表示“当且仅当”}，不必写 iff \\
+$X$ is said to be \textit{adj.} if \dots & A trail is said to be closed if its first and last vertices coincide. & 上式的被动形式，同样只写 if \\
+Such an $X$ is called / termed \textit{Y}. & A closed Eulerian trail is called an Eulerian circuit. & \textbf{不可写 is called as} \\
+The \textit{Q} of $X$, written / denoted \dots, is \dots & The degree of $v$, written $\deg(v)$, is the number of edges incident to $v$. & 同时引入符号；也写作 denoted by $\deg(v)$ \\
+Let $X$ be \dots & Let $G=(V,E)$ be a finite connected graph. & 在定理或证明开头\textbf{设定对象}，不是给新术语下定义 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-4pt}
+\note{关键习惯：在\textbf{定义}里写 if 就已经表示充要条件（约定俗成），写 if and only if 反而显得啰嗦；但在\textbf{定理}里，if 只表示充分条件，充要条件必须写 if and only if。}
+
+\sub{A. Spot and correct the flaw in each definition.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item A closed Eulerian trail is called as an Eulerian circuit.
+  \item A vertex is isolated when it is a vertex with no edges, which means it is isolated.
+  \item Connected is when you can walk from any vertex to any other vertex.
+  \item Let a multigraph be a graph that allows more than one edge between the same pair of vertices.
+  \item \textit{Theorem:} A connected graph has an Eulerian circuit if every vertex has even degree. \note{（这句作为定理本身对不对？如果要表达充要关系，缺了什么？）}
+\end{enumerate}
+
+\sub{B. Write a clean English definition for each concept, using the pattern in brackets.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Simple graph}: a graph with no loops and no parallel edges. (\textit{A \dots is a \dots that \dots})
+  \item \textbf{Isolated vertex}: a vertex of degree zero. (\textit{We say that \dots if \dots})
+  \item \textbf{$k$-regular graph}: every vertex has degree $k$. (\textit{A graph is said to be \dots if \dots})
+  \item \textbf{Order of a graph}: the number of vertices, symbol $|V|$. (\textit{The \dots of $G$, denoted \dots, is \dots})
+\end{enumerate}
+
+\sub{C. Necessary, sufficient, or both?}
+For each pair $(P, Q)$, state whether $P$ is \textit{necessary}, \textit{sufficient}, or \textit{necessary and sufficient} for $Q$, and express the relation in one English sentence (without using the symbol $\Rightarrow$ or $\Leftrightarrow$).
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item $P$: Every vertex of a graph $G$ has even degree. \quad $Q$: $G$ has an Eulerian circuit.
+  \item $P$: $G$ is a connected graph in which every vertex has degree 4. \quad $Q$: $G$ has an Eulerian circuit.
+  \item $P$: $G$ is a connected graph with no isolated vertices and at most two odd vertices. \quad $Q$: $G$ has an Eulerian trail.
+  \item $P$: A finite graph $G$ has at least one edge. \quad $Q$: The sum of all vertex degrees in $G$ is even.
+\end{enumerate}
+
+\module{Work It Out}{动手推演}{课内 · 60 min}
+
+Write your reasoning in complete English sentences, connecting steps with \textit{Since}, \textit{Suppose}, \textit{Therefore} and \textit{It follows that}.
+
+\task{Task 1\quad Euler's counting method}{10 min}
+Suppose a walk crosses every bridge of a map once and only once, and let $c(X)$ be the number of times region $X$ appears in Euler's letter sequence. Let $k$ be the number of bridges attached to $X$.
+\begin{enumerate}[label=(\alph*)]
+  \item Express $k$ in terms of $c(X)$ in each of the three possible cases:
+    (i) $X$ is neither the first nor the last letter of the sequence;
+    (ii) $X$ is either the first or the last letter, but not both;
+    (iii) $X$ is both the first and the last letter.
+  \item Deduce that if $k$ is odd, then $X$ must appear $(k+1)/2$ times and must sit at one end of the sequence. Why does this immediately show that at most two regions can have an odd number of bridges?
+  \item Suppose the citizens of Königsberg build one new bridge between $B$ and $C$. Is an Eulerian trail now possible? Is an Eulerian circuit possible? What is the \textit{minimum} number of new bridges that would make a closed Eulerian circuit possible?
+\end{enumerate}
+
+\Needspace{24\baselineskip}
+\task{Task 2\quad Euler's second example: 15 bridges}{15 min}
+In paragraph 15 of his 1736 paper, Euler tested his general rule on a larger map with six regions ($A$ through $F$) and 15 bridges (labelled $a$ through $p$, omitting $j$). Figure~\ref{fig:euler15} shows the corresponding multigraph.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.05,font=\footnotesize]
+  % Center A, outer pentagon F, B, E, D, C
+  \coordinate (A) at (0,0);
+  \coordinate (F) at (-1.55,1.25);
+  \coordinate (B) at (1.55,1.25);
+  \coordinate (E) at (2.45,-0.55);
+  \coordinate (D) at (0,-1.85);
+  \coordinate (C) at (-2.45,-0.55);
+  % Spokes from A
+  \draw[lodnavy,thick] (A) to[bend left=18] node[below left,lodrust,inner sep=1.5pt]{$d$} (F);
+  \draw[lodnavy,thick] (A) to[bend right=18] node[above right,lodrust,inner sep=1.5pt]{$e$} (F);
+  \draw[lodnavy,thick] (A) -- node[above left,lodrust,inner sep=1.5pt]{$p$} (B);
+  \draw[lodnavy,thick] (A) to[bend left=16] node[above,lodrust,inner sep=1.5pt]{$m$} (E);
+  \draw[lodnavy,thick] (A) to[bend right=16] node[below,lodrust,inner sep=1.5pt]{$n$} (E);
+  \draw[lodnavy,thick] (A) -- node[right,lodrust,inner sep=1.5pt]{$k$} (D);
+  \draw[lodnavy,thick] (A) to[bend left=16] node[below,lodrust,inner sep=1.5pt]{$g$} (C);
+  \draw[lodnavy,thick] (A) to[bend right=16] node[above,lodrust,inner sep=1.5pt]{$h$} (C);
+  % Outer rim
+  \draw[lodnavy,thick] (F) to[bend left=16] node[above,lodrust,inner sep=1.5pt]{$b$} (B);
+  \draw[lodnavy,thick] (F) to[bend right=16] node[below,lodrust,inner sep=1.5pt]{$c$} (B);
+  \draw[lodnavy,thick] (B) -- node[above right,lodrust,inner sep=1.5pt]{$o$} (E);
+  \draw[lodnavy,thick] (E) -- node[below right,lodrust,inner sep=1.5pt]{$l$} (D);
+  \draw[lodnavy,thick] (D) -- node[below left,lodrust,inner sep=1.5pt]{$i$} (C);
+  \draw[lodnavy,thick] (C) -- node[above left,lodrust,inner sep=1.5pt]{$f$} (F);
+  % Outer arc F--E (bridge a)
+  \draw[lodnavy,thick] (F) .. controls (-0.3,2.55) and (2.6,2.15) .. node[above right,lodrust,inner sep=1.5pt]{$a$} (E);
+  % Vertices
+  \foreach \p/\pos in {A/below right,F/above left,B/above right,E/right,D/below,C/left}{
+    \fill[lodnavy] (\p) circle (3pt);
+    \node[\pos=2.5pt,lodnavy] at (\p) {\textbf{$\p$}};
+  }
+\end{tikzpicture}
+\caption{Multigraph of Euler's 15-bridge example (1736, §15).}
+\label{fig:euler15}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*)]
+  \item List the degree of each vertex $A$--$F$ and verify the handshaking lemma, $\sum \deg(v)=2|E|$.
+  \item Using Euler's criterion, determine whether the graph has (i) an Eulerian circuit, (ii) an open Eulerian trail. If a trail exists, where must it begin and end?
+  \item Apply Euler's letter-count method: how many letters must a valid walk contain? Check that the required number of appearances of each letter sums to this total.
+  \item Find an explicit Eulerian trail (as a sequence of 16 region letters and 15 bridge labels) starting at $E$ and ending at $D$. Verify that you have used each bridge $a$--$p$ (without $j$) exactly once.
+\end{enumerate}
+
+\task{Task 3\quad Completing Hierholzer's proof}{15 min}
+In this task you will write a complete proof of sufficiency: \textit{Every finite connected graph (with at least one edge) in which every vertex has even degree possesses an Eulerian circuit.}
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Finding a closed trail.} Start at any vertex $v_0$ and follow unused edges one by one until no unused edge leaves the current vertex. Explain why this process must stop after finitely many steps, and prove that it can stop \textit{only} at $v_0$. Call the resulting closed trail $C$.
+  \item \textbf{Using connectivity.} Suppose $C$ does not contain every edge of $G$. Prove that there is at least one vertex $u$ on $C$ that is incident to an unused edge. \textit{(Hint: assume for contradiction that no vertex of $C$ touches any unused edge, and consider an unused edge $xy$.)}
+  \item \textbf{Splicing and termination.} Let $G'$ be the graph obtained by deleting all edges of $C$ from $G$. Show that every vertex of $G'$ still has even degree. Explain how applying (a) in $G'$ from $u$ and splicing the resulting closed trail into $C$ yields a strictly longer closed trail, and conclude that an Eulerian circuit exists.
+  \item \textbf{Corollary (two odd vertices).} Now suppose $G$ is finite, connected and has exactly two vertices $s$ and $t$ of odd degree. Add one temporary edge joining $s$ and $t$. Deduce in three sentences that $G$ has an open Eulerian trail from $s$ to $t$.
+\end{enumerate}
+
+\task{Task 4\quad Loops, multiple trails and loopholes}{20 min}
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Loops.} Suppose an island has a bridge leading from itself back to itself (a \textit{loop}). How much should a loop contribute to the degree of its vertex so that both Eq.~\eqref{eq:handshake} and Euler's degree criterion remain valid? Check both statements carefully.
+  \item \textbf{Minimum number of trails.} Suppose a connected graph $G$ has $2k$ vertices of odd degree, where $k\geq 1$. Prove that the edges of $G$ can be partitioned into $k$ edge-disjoint trails, and that fewer than $k$ trails can never cover all the edges. \textit{(Hint: add $k$ temporary edges pairing up the odd vertices.)} How many trails are needed to cross all seven bridges of Königsberg?
+  \item \textbf{Closing every loophole.} Consider a graph consisting of one triangle plus two isolated vertices. Does it satisfy ``every vertex has even degree''? Is it connected? Does it have an Eulerian circuit under the definition in ¶6 (``traverses every edge'')? Write a single, airtight statement of Euler's theorem for Eulerian circuits that leaves no ambiguity about isolated vertices.
+\end{enumerate}
+
+\Needspace{14\baselineskip}
+\module{Competition Corner}{竞赛角}{课后}
+
+\task{Problem 1\quad Directed graphs and de Bruijn sequences (10 points)}{}
+In a \textit{directed graph} (digraph), every edge is an arrow from one vertex to another. For each vertex $v$, the \textit{in-degree} $\deg^-(v)$ is the number of edges entering $v$, and the \textit{out-degree} $\deg^+(v)$ is the number of edges leaving $v$. A digraph is \textit{weakly connected} if replacing every arrow by an undirected edge produces a connected graph.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item (3 points) State and prove necessary and sufficient conditions for a finite, weakly connected digraph (with at least one edge and no isolated vertices) to have a directed Eulerian circuit (a closed directed trail traversing every arrow once in its given direction).
+  \item (4 points) Define the \textit{de Bruijn graph} $B(2,3)$ as follows: its vertices are the four binary strings of length $2$ ($00, 01, 10, 11$), and for every binary string $b_1b_2b_3$ of length $3$ there is a directed edge from $b_1b_2$ to $b_2b_3$ labelled $b_1b_2b_3$. Draw $B(2,3)$, verify that it satisfies the conditions of Part A, and find a directed Eulerian circuit. Show how this circuit yields a cyclic binary string of length $8$ that contains every $3$-bit block ($000$ through $111$) as a contiguous substring exactly once.
+  \item (3 points) Generalise the construction to $B(2,n)$ for any integer $n\geq 2$, whose vertices are the $2^{n-1}$ binary strings of length $n-1$ and whose edges are the $2^n$ binary strings of length $n$. Prove that $B(2,n)$ is weakly connected and has a directed Eulerian circuit, and hence that a cyclic binary string of length $2^n$ containing every $n$-bit string exactly once always exists.
+\end{enumerate}
+
+\task{Problem 2\quad The Chinese Postman Problem (10 points)}{}
+In 1962 the Chinese mathematician Guan Meigu (管梅谷) asked: if a connected graph has no Eulerian circuit, what is the \textit{shortest} closed walk that traverses every edge at least once? Suppose each edge $e$ has a positive length $w(e)$. Traversing an edge $r$ times is equivalent to replacing it with $r$ parallel copies of weight $w(e)$ so that the resulting multigraph has an Eulerian circuit.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item (3 points) Let $P$ be a path between two distinct odd-degree vertices $u$ and $v$. Show that adding a parallel copy of every edge on $P$ changes the parity of $\deg(u)$ and $\deg(v)$ while leaving the parity of every other vertex unchanged.
+  \item (3 points) Suppose the seven bridges of Königsberg (Fig.~\ref{fig:bridges}) have lengths (in metres):
+  \[a=40,\quad b=50,\quad c=35,\quad d=45,\quad e=60,\quad f=70,\quad g=55.\]
+  All four vertices have odd degree, so we must pair them into two pairs and duplicate a shortest path for each pair. Compute the extra distance for all three possible pairings, find the minimum total length of a closed walk covering all seven bridges, and explain why a greedy choice (picking the shortest bridge first) fails to find the optimum.
+  \item (4 points) Suppose every edge of a connected graph $G$ has weight $1$, and $G$ has $2k$ vertices of odd degree ($k\geq 1$). Prove that any closed walk covering every edge at least once must traverse at least $|E|+k$ edges. Then construct a connected graph with $2k=4$ odd vertices in which every such closed walk traverses \textit{strictly more} than $|E|+2$ edges, and prove your claim.
+\end{enumerate}
+
+\module{Output}{学术产出}{A：课内 15 min \quad B：课后}
+
+\sub{A. Speak: two minutes at the blackboard}
+Draw a single small diagram on paper or the board, then—without reading from notes—give a two-minute English proof of \textbf{either} (i) why the seven bridges of Königsberg cannot be crossed once each, \textbf{or} (ii) how Hierholzer's splicing argument proves sufficiency for even-degree connected graphs. These signposts may help:
+
+\begin{tipbox}\small
+\textit{Let us first strip away \dots \quad By definition, the degree of a vertex is \dots \quad Every visit to an intermediate vertex uses \dots \quad Therefore, having at most two odd vertices is necessary. \quad Is this condition also sufficient? \quad Because the graph is connected, some vertex on the trail must \dots \quad Splicing the two closed trails together yields \dots}
+\end{tipbox}
+
+\sub{B. Write: a self-contained textbook entry (130--160 words)}
+Write a short, self-contained mathematical note titled \textbf{Euler's Necessary Condition} that could appear inside a textbook box. Include three parts:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Definitions}: define \textit{multigraph}, \textit{degree} and \textit{Eulerian trail} cleanly, using at least two patterns from Language Focus.
+  \item \textbf{Theorem}: state the necessary condition for an Eulerian trail precisely.
+  \item \textbf{Proof \& Remark}: prove the theorem in three or four sentences (using either Euler's counting or the entry--exit argument), and close with one sentence stating what additional hypothesis is required for the converse.
+\end{enumerate}
+
+% ---------------- Answers ----------------
+\clearpage
+\module{Answers}{参考答案}{}
+
+\sub{Warm-up}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Every attempt leaves at least one bridge uncrossed. The obstacle has nothing to do with the geometry of the river: it is simply that every land area has an odd number of bridges (5, 3, 3, 3).
+  \item Yes: the two bottom corners have degree 3 (odd), while the other three corners have degree 4, 4 and 2 (even), so you must start at one bottom corner and end at the other. Removing the two roof edges changes the upper corners of the square from degree 4 to degree 3, leaving four odd corners and making the drawing impossible.
+  \item Distances, areas, street names and bridge shapes can all be discarded. You only need to keep which regions exist and how many bridges connect each pair of regions.
+\end{enumerate}
+
+\sub{Word Work}
+1. sufficient \quad 2. counterexample \quad 3. discarded \quad 4. explicitly \quad 5. corresponds to \quad 6. traverses \quad 7. splices \quad 8. reduce to
+
+\sub{Reading Check}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item False (¶1). The puzzle did not specify whether the walker had to return to the starting point.
+  \item False (¶3). Euler used schematic maps and letter sequences; the first vertex-and-edge diagram of Königsberg appeared in 1892 (Rouse Ball).
+  \item True (¶7). Since $\sum\deg(v)=2|E|$ is even, the odd terms must occur in pairs.
+  \item False (¶8--¶9). Euler proved necessity, but left the proof of sufficiency incomplete until Hierholzer (1873).
+  \item Ordinary geometry studies lengths, angles and areas, which do not matter here; the puzzle depends solely on relative position and connection, which is what Leibniz meant by \textit{geometria situs}.
+  \item A walk starts at one region and enters a new region each time it crosses a bridge, so $m$ bridges require $m+1$ region letters; for $m=7$, this is $8$ letters.
+  \item The sum of all vertex degrees equals $2|E|$, an even integer. Subtracting all the even degrees leaves an even sum of odd numbers, which is possible only if there is an even number of odd-degree vertices.
+  \item First, Euler did not state explicitly that the graph must be connected (ignoring isolated vertices). Second, he asserted sufficiency without giving a complete proof.
+  \item Counterexample: two disjoint triangles (every vertex has degree 2, yet no single trail covers both). Corrected statement: ``A finite graph with no isolated vertices has an Eulerian circuit if and only if it is connected and every vertex has even degree.''
+  \item Add a single temporary edge connecting the two odd vertices $s$ and $t$. Now every vertex has even degree and the graph remains connected, so by Hierholzer's theorem the new graph has an Eulerian circuit. Deleting the temporary edge from that circuit leaves an open Eulerian trail from $s$ to $t$.
+\end{enumerate}
+
+\sub{Language Focus}
+\textbf{A.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Remove \textit{as}: ``A closed Eulerian trail is \textbf{called} an Eulerian circuit.''
+  \item Circular definition (uses \textit{isolated} to explain \textit{isolated}). Better: ``A vertex is said to be isolated if it has degree zero.''
+  \item Informal ``is when'' construction and missing genus. Better: ``We say that a graph is connected if there is a path between every pair of vertices.''
+  \item \textit{Let} introduces a local object in a theorem or proof, not a definition. Better: ``A multigraph is a graph that allows more than one edge between the same pair of vertices.''
+  \item As stated, the theorem is true (only the sufficiency direction), but it omits necessity. For a biconditional theorem, write ``\textbf{if and only if} every vertex has even degree'' (and note the case of isolated vertices).
+\end{enumerate}
+
+\textbf{B.}（参考写法）
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item A simple graph is a graph that has no loops and no parallel edges.
+  \item We say that a vertex is isolated if its degree is zero.
+  \item A graph is said to be $k$-regular if every vertex has degree $k$.
+  \item The order of a graph $G$, denoted $|V|$ (or $|G|$), is the number of vertices of $G$.
+\end{enumerate}
+
+\textbf{C.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Necessary (not sufficient, since $G$ may be disconnected). \textit{Every vertex having even degree is necessary for $G$ to have an Eulerian circuit.}
+  \item Sufficient (not necessary, since vertices could have other even degrees such as 2 or 6). \textit{Being connected and 4-regular is sufficient for $G$ to have an Eulerian circuit.}
+  \item Necessary and sufficient (note that by the handshaking lemma, ``at most two odd vertices'' means zero or two). \textit{A connected graph with no isolated vertices has an Eulerian trail if and only if it has at most two odd vertices.}
+  \item Neither necessary nor sufficient? Careful: $Q$ is \textit{always} true for every finite graph (even with zero edges), so $P$ implies $Q$ trivially! Thus $P$ is \textbf{sufficient} (not necessary) for $Q$. \note{（这是一个很好的逻辑陷阱：因为 $Q$ 恒真，任何命题 $P$ 都是 $Q$ 的充分条件。）}
+\end{enumerate}
+
+\sub{Work It Out}
+\textbf{Task 1.}
+(a) Each interior occurrence of $X$ uses 2 bridges; an occurrence at the very start or very end uses 1 bridge. Therefore:
+(i) $k = 2c(X)$ (even);
+(ii) $k = 2c(X) - 1$ (odd);
+(iii) $k = 2c(X) - 2$ (even).
+
+(b) Only case (ii) yields an odd $k$, so $c(X) = (k+1)/2$ and $X$ must appear at the start or the end of the sequence (not both). Since a sequence has only two ends, at most two regions can have an odd number of bridges.
+
+(c) Adding one bridge between $B$ and $C$ changes the degrees from $(5,3,3,3)$ to $(5,4,4,3)$. Now there are exactly two odd vertices ($A$ and $D$), so an open Eulerian trail (from $A$ to $D$ or $D$ to $A$) is possible, while a closed Eulerian circuit is still impossible. For an Eulerian circuit all four degrees must become even, which requires at least \textbf{two} new bridges (e.g.\ one between $B$ and $C$, and one between $A$ and $D$).\\
+\note{1875 年哥尼斯堡确实在 $B$ 与 $C$ 之间新建了第 8 座桥，使一笔画（不回起点）成为可能；二战轰炸又毁掉了两座桥，今天加里宁格勒仅存 5 座旧桥，度数变为 $(3,3,2,2)$，仍然只能走开迹而不能走闭回路。}
+
+\textbf{Task 2.}
+(a) $\deg(A)=8$, $\deg(B)=4$, $\deg(C)=4$, $\deg(D)=3$, $\deg(E)=5$, $\deg(F)=6$. Their sum is $8+4+4+3+5+6=30=2\times 15$.
+
+(b) Because the graph is connected and has exactly two vertices of odd degree ($D$ and $E$), it has no Eulerian circuit, but it does have an open Eulerian trail, which must start at $D$ and end at $E$ (or start at $E$ and end at $D$).
+
+(c) A walk across 15 bridges requires $15+1=16$ letters. In Euler's count: even-degree interior vertices need $k/2$ appearances ($A:4$, $B:2$, $C:2$, $F:3$), and the two odd endpoints need $(k+1)/2$ appearances ($D:2$, $E:3$). Total: $4+2+2+2+3+3=16$, matching $15+1$.
+
+(d) Euler's own trail from §15 is
+\[E \xrightarrow{a} F \xrightarrow{b} B \xrightarrow{c} F \xrightarrow{d} A \xrightarrow{e} F \xrightarrow{f} C \xrightarrow{g} A \xrightarrow{h} C \xrightarrow{i} D \xrightarrow{k} A \xrightarrow{m} E \xrightarrow{n} A \xrightarrow{p} B \xrightarrow{o} E \xrightarrow{l} D.\]
+Any other valid trail using all 15 bridges once (starting at $E$ and ending at $D$) is equally correct.
+
+\textbf{Task 3.}
+(a) Since $G$ is finite, the walk uses a new edge at each step and can take at most $|E|$ steps, so it must terminate. Whenever the walk enters a vertex $v\neq v_0$, it has used an odd number of edges incident to $v$ (one entry, plus pairs of earlier enter--leave visits); because $\deg(v)$ is even, at least one unused edge remains at $v$. Thus the walk cannot stop at any $v\neq v_0$ and must terminate at $v_0$, forming a closed trail $C$.
+
+(b) Suppose for contradiction that no vertex on $C$ is incident to an unused edge. Pick any unused edge $xy$, and let $v_0$ be a vertex on $C$. Because $G$ is connected, there is a path from $v_0$ to $x$. Let $w$ be the last vertex on this path that lies on $C$; then the next edge on the path leaves $C$ and cannot belong to $C$, so it is an unused edge incident to $w\in C$—a contradiction.
+
+(c) Each visit of $C$ to a vertex uses two edges incident to that vertex (and the start/end at $v_0$ also uses two edges), so deleting $C$ subtracts an even number from every degree; hence every vertex of $G'$ has even degree. Applying (a) inside $G'$ starting at $u$ yields a non-empty closed trail $C'$ from $u$ to $u$. Splicing $C'$ into $C$ at $u$ produces a new closed trail using strictly more edges than $C$. Since $|E|$ is finite, repeating this step must eventually exhaust all edges, giving an Eulerian circuit.
+
+(d) Add a temporary edge $e^*$ joining $s$ and $t$. In the new graph $G+e^*$, connectivity is preserved and every vertex now has even degree, so by the theorem $G+e^*$ has an Eulerian circuit. Deleting $e^*$ from this circuit leaves a trail in $G$ that traverses every edge of $G$ once, beginning at $s$ and ending at $t$.
+
+\textbf{Task 4.}
+(a) A loop must contribute \textbf{2} to the degree of its vertex. Then each loop still contributes 2 to $\sum\deg(v)$ (preserving $\sum\deg(v)=2|E|$), and traversing a loop both leaves and re-enters the vertex, using two ends just like any intermediate pass-through (preserving the parity criterion).
+
+(b) Pair up the $2k$ odd vertices arbitrarily into $k$ pairs and add $k$ temporary edges, one for each pair. The resulting connected graph has all vertices of even degree and therefore possesses an Eulerian circuit. Removing the $k$ temporary edges breaks this circuit into $k$ edge-disjoint trails covering all edges of $G$. Conversely, each trail has only two endpoints, so $m$ trails can absorb at most $2m$ odd-degree vertices; hence $2m\geq 2k$, i.e.\ $m\geq k$. For Königsberg, $2k=4$, so $k=2$ trails are required.\\
+\note{这一结论最早由德国数学家 Johann Benedict Listing（1847）提出，拓扑学（Topologie）一词也由他首创。}
+
+(c) Every vertex has even degree ($2,2,2,0,0$), and the graph is \textit{not} connected; yet under the edge-covering definition in ¶6, the triangle itself traverses every edge, so an Eulerian circuit does exist! An airtight statement is: \textit{A finite graph has an Eulerian circuit if and only if every vertex has even degree and all edges lie in a single connected component} (equivalently: \textit{a finite graph with no isolated vertices has an Eulerian circuit if and only if it is connected and every vertex has even degree}).
+
+\sub{Competition Corner}
+\textbf{Problem 1.}
+
+A. \textbf{Condition:} $\deg^-(v)=\deg^+(v)$ for every vertex $v$.
+\textit{Necessity:} Each visit to a vertex along a directed Eulerian circuit enters along one arrow and leaves along one arrow, pairing incoming and outgoing edges at every vertex; hence $\deg^-(v)=\deg^+(v)$.
+\textit{Sufficiency:} Repeat Hierholzer's argument for directed edges. Starting at any $v_0$, follow unused outgoing arrows; whenever you enter $v\neq v_0$, one more incoming arrow than outgoing arrow has been used, so $\deg^+(v)=\deg^-(v)$ guarantees an unused outgoing arrow. Thus the walk terminates at $v_0$, forming a directed closed trail $C$. Removing $C$ subtracts equal numbers from $\deg^+$ and $\deg^-$ at every vertex, preserving $\deg^+=\deg^-$. If unused arrows remain, weak connectivity yields a vertex $u$ on $C$ incident to an unused arrow; since $\deg^+(u)=\deg^-(u)$ in the remaining graph, $u$ must have an unused \textit{outgoing} arrow. Growing a new directed closed trail from $u$ and splicing it into $C$ strictly increases the number of arrows until all arrows are used.
+
+B. Each vertex $b_1b_2$ has two outgoing edges ($b_1b_20$ to $b_20$ and $b_1b_21$ to $b_21$) and two incoming edges ($0b_1b_2$ from $0b_1$ and $1b_1b_2$ from $1b_1$), so $\deg^-=\deg^+=2$ everywhere (with self-loops $000$ at $00$ and $111$ at $11$). Weak connectivity holds since $00\to 01\to 11\to 10\to 00$ visits all four vertices. One directed Eulerian circuit is
+\[00 \xrightarrow{000} 00 \xrightarrow{001} 01 \xrightarrow{010} 10 \xrightarrow{101} 01 \xrightarrow{011} 11 \xrightarrow{111} 11 \xrightarrow{110} 10 \xrightarrow{100} 00.\]
+Recording the last bit of each edge label gives the cyclic string \texttt{00010111}, whose eight length-3 cyclic blocks are \texttt{000, 001, 010, 101, 011, 111, 110, 100}—all eight 3-bit strings, each exactly once.
+
+C. In $B(2,n)$, every $(n-1)$-bit vertex $x_1\dots x_{n-1}$ has $\deg^+=2$ (appending $0$ or $1$) and $\deg^-=2$ (prepending $0$ or $1$). To see weak (in fact strong) connectivity, any vertex $x_1\dots x_{n-1}$ can reach any target $y_1\dots y_{n-1}$ in $n-1$ steps by shifting in the bits $y_1, y_2, \dots, y_{n-1}$ one at a time. By Part A, $B(2,n)$ has a directed Eulerian circuit of length $2^n$. Writing down the last bit of each edge visited along the circuit yields a cyclic binary string of length $2^n$ whose $2^n$ consecutive $n$-bit windows correspond bijectively to the $2^n$ edges of $B(2,n)$.\\
+\note{这一序列称为 de Bruijn 序列，正是现代高通量基因测序中 de Bruijn 图拼接算法的数学核心。}
+
+\textbf{Problem 2.}
+
+A. Every interior vertex of $P$ is incident to two edges of $P$, so duplicating $P$ increases its degree by 2 (parity unchanged). Each endpoint $u$ and $v$ is incident to one edge of $P$, so its degree increases by 1 (changing from odd to even).
+
+B. Total length of the seven bridges is $40+50+35+45+60+70+55=355\unit{m}$. Shortest distances between pairs are $d(A,B)=40$ ($a$), $d(A,C)=35$ ($c$), $d(A,D)=60$ ($e$), $d(B,D)=70$ ($f$), $d(C,D)=55$ ($g$), and $d(B,C)=40+35=75$ (via $A$). The three pairings give extra distances:
+\begin{itemize}
+  \item $\{A,B\}$ and $\{C,D\}$: $40+55=95\unit{m}$ \ (duplicate $a$ and $g$);
+  \item $\{A,C\}$ and $\{B,D\}$: $35+70=105\unit{m}$ \ (duplicate $c$ and $f$);
+  \item $\{A,D\}$ and $\{B,C\}$: $60+75=135\unit{m}$ \ (duplicate $e, a, c$).
+\end{itemize}
+The minimum total walk length is $355+95=\mathbf{450\unit{m}}$. A greedy strategy chooses the shortest edge $c=35$ to pair $A$ and $C$, forcing the remaining pair $B$ and $D$ to pay $f=70$ ($105\unit{m}$ extra instead of $95\unit{m}$).
+
+C. Let $H$ be the subgraph of extra (duplicated) edge copies added to make every degree even. The odd-degree vertices of $H$ must be precisely the $2k$ odd vertices of $G$. Since each edge in $H$ has two endpoints, $H$ must have at least $k$ edges (otherwise the sum of degrees in $H$ is less than $2k$, or equivalently at most $2|E(H)|<2k$ vertices can have odd degree in $H$). Hence the closed walk uses at least $|E|+k$ edges.
+
+\textit{Strict inequality for $2k=4$:} Take the star graph $K_{1,3}$ (one central vertex of degree 3 joined to three leaves of degree 1; $|E|=3$, all 4 vertices are odd). Because every edge of a tree is a bridge whose removal disconnects the graph, any closed walk covering all edges must traverse every edge at least twice, using at least $6=|E|+3>|E|+2$ edges. (Equivalently, once one leaf is paired with the centre at cost 1, the remaining two leaves are at distance 2, giving minimum extra cost $1+2=3>2$.)
+
+\sub{Output B: a model textbook entry}
+\begin{tipbox}\small
+\textbf{Euler's Necessary Condition}\\[3pt]
+\textbf{Definitions.} A \textit{multigraph} consists of a finite set of vertices and a set of edges joining pairs of vertices, where parallel edges are allowed. The \textit{degree} of a vertex $v$, denoted $\deg(v)$, is the number of edges incident to $v$. A walk that uses no edge more than once is called a \textit{trail}, and a trail is said to be \textit{Eulerian} if it traverses every edge of the graph.\\[3pt]
+\textbf{Theorem.} \textit{If a multigraph admits an Eulerian trail, then at most two of its vertices have odd degree.}\\[3pt]
+\textbf{Proof.} Suppose a multigraph has an Eulerian trail. Every time the trail passes through an intermediate vertex, it uses one edge to enter and a second edge to leave, so the incident edges at that vertex occur in pairs. Consequently, every vertex other than the two endpoints must have even degree. Since a trail has only two endpoints, at most two vertices can have odd degree. \hfill\tikz[baseline=-0.5pt]\draw[lodnavy,line width=0.6pt] (0,0) rectangle (0.14,0.14);\\[3pt]
+\textbf{Remark.} The converse requires the graph to be connected (ignoring isolated vertices); without connectivity, even degrees do not guarantee a single Eulerian trail.
+\end{tipbox}
+\note{约 155 词。注意用到了 consists of、denoted、is called、is said to be 等定义句型；定义中只写 if，定理与证明中区分了必要性与逆命题。}
+
+\end{document}
